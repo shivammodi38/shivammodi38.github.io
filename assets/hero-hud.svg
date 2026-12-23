@@ -86,7 +86,7 @@
       </g>
 
       <rect x="-102" y="102" width="204" height="22" rx="11" fill="#08090B" stroke="#FF3347" stroke-width="1"/>
-      <circle cx="-86" cy="113" r="3.5" fill="#34D399">
+      <circle cx="-86" cy="113" r="3.5" fill="#FF3347">
         <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
       </circle>
       <text x="6" y="117" text-anchor="middle" fill="#F5F7F7" font-family="monospace" font-size="10">SYSTEM: ONLINE // B.TECH Y1</text>

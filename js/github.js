@@ -54,7 +54,7 @@
     '#FF6675',
     '#DC2626',
     '#990F24',
-    '#34D399',
+    '#FF6675',
     '#9CA3AF'
   ];
 
@@ -65,8 +65,8 @@
     if (!prefersReducedMotion && typeof window.gsap !== 'undefined') {
       window.gsap.fromTo(
         syncDot,
-        { scale: 1, boxShadow: '0 0 0 0 rgba(52, 211, 153, 0.7)' },
-        { scale: 1.35, boxShadow: '0 0 0 6px rgba(52, 211, 153, 0)', duration: 0.75, ease: 'power2.out', clearProps: 'transform,boxShadow' }
+        { scale: 1, boxShadow: '0 0 0 0 rgba(255, 51, 71, 0.7)' },
+        { scale: 1.35, boxShadow: '0 0 0 6px rgba(255, 51, 71, 0)', duration: 0.75, ease: 'power2.out', clearProps: 'transform,boxShadow' }
       );
     }
   }
