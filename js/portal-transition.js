@@ -2,40 +2,59 @@
   'use strict';
 
   const PROJECT_DESTINATIONS = {
-    caresphere: { live: 'https://shivammodi38.github.io/CareSphere/' },
-    fasalbudget: { live: 'https://shivammodi38.github.io/fasalbudget/' },
-    techquest: { live: 'https://github.com/shivammodi38/collage_web_site' },
-    lastbell: { live: 'https://github.com/shivammodi38?tab=repositories' }
+    caresphere: { title: 'CareSphere', live: 'https://shivammodi38.github.io/CareSphere/' },
+    fasalbudget: { title: 'FasalBudget', live: 'https://shivammodi38.github.io/fasalbudget/' },
+    techquest: { title: 'TechQuest 2027', live: 'https://github.com/shivammodi38/collage_web_site' },
+    lastbell: { title: 'The Last Bell', live: 'https://github.com/shivammodi38?tab=repositories' }
   };
 
   let isPortalActive = false;
+
+  function showBlockedTabFallback(title, url) {
+    const existing = document.getElementById('portal-popup-fallback');
+    if (existing) existing.remove();
+
+    const bar = document.createElement('div');
+    bar.id = 'portal-popup-fallback';
+    bar.setAttribute('role', 'status');
+    bar.className = 'fixed bottom-5 right-5 z-[110] bg-surface-container border border-outline-glow rounded-lg px-gutter-md py-gutter-sm flex items-center gap-gutter-md card-glow-shadow';
+    bar.innerHTML = `<span class="font-body text-body-sm text-on-surface">Popup blocked for <strong>${title}</strong></span><a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary font-label text-label-sm px-gutter-sm py-gutter-xs rounded hover:bg-secondary transition-colors">Open Project</a><button type="button" aria-label="Dismiss" class="text-on-surface-variant hover:text-on-surface font-mono text-mono-sm px-1">&times;</button>`;
+
+    const close = () => bar.remove();
+    bar.querySelector('button').addEventListener('click', close);
+    bar.querySelector('a').addEventListener('click', () => setTimeout(close, 150));
+    document.body.appendChild(bar);
+  }
 
   window.launchProjectPortal = function launchProjectPortal(key, triggerEl) {
     if (isPortalActive) return;
     const dest = PROJECT_DESTINATIONS[key];
     if (!dest) return;
 
+    const newTab = window.open('about:blank', '_blank');
+    if (newTab) {
+      try {
+        newTab.opener = null;
+      } catch (_e) {}
+    }
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hasGSAP = typeof window.gsap !== 'undefined';
 
     if (prefersReducedMotion || !hasGSAP) {
-      if (dest.live) {
-        window.open(dest.live, '_blank', 'noopener,noreferrer');
-      } else if (typeof window.openProjectModalByKey === 'function') {
-        window.openProjectModalByKey(key, triggerEl);
+      if (newTab && !newTab.closed) {
+        newTab.location.href = dest.live;
+      } else {
+        showBlockedTabFallback(dest.title, dest.live);
       }
       return;
     }
 
     const card = triggerEl.closest('.project-card');
     const img = triggerEl.querySelector('img');
-    if (!img) return;
-
-    const newTab = dest.live ? window.open('', '_blank') : null;
-    if (newTab) {
-      try {
-        newTab.opener = null;
-      } catch (_e) {}
+    if (!img) {
+      if (newTab && !newTab.closed) newTab.location.href = dest.live;
+      return;
     }
 
     isPortalActive = true;
@@ -145,24 +164,17 @@
     }, 1.02);
 
     master.add(() => {
-      if (dest.live) {
-        if (newTab && !newTab.closed) {
-          newTab.location.href = dest.live;
-        } else {
-          window.open(dest.live, '_blank', 'noopener,noreferrer');
-        }
+      if (newTab && !newTab.closed) {
+        newTab.location.href = dest.live;
+      } else {
+        showBlockedTabFallback(dest.title, dest.live);
       }
 
       gsap.to([backdrop, cloneCard], {
         opacity: 0,
         duration: 0.3,
         ease: 'power2.out',
-        onComplete: () => {
-          cleanup();
-          if (!dest.live && typeof window.openProjectModalByKey === 'function') {
-            window.openProjectModalByKey(key, triggerEl);
-          }
-        }
+        onComplete: cleanup
       });
     }, 1.58);
   };

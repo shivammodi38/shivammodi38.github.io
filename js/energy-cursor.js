@@ -40,13 +40,11 @@
     hoverMix: 0,
     charge: 0,
     isDown: false,
-    angleCW: 0,
-    angleCCW: 0
+    angleCW: 0
   };
 
-  const trail = [];
+  const smokeTrail = [];
   const shockwaves = [];
-  const particles = [];
 
   let audioCtx = null;
   let chargeOsc = null;
@@ -73,10 +71,10 @@
       chargeOsc = ac.createOscillator();
       chargeGain = ac.createGain();
       chargeOsc.type = 'sine';
-      chargeOsc.frequency.setValueAtTime(140, ac.currentTime);
-      chargeOsc.frequency.exponentialRampToValueAtTime(360, ac.currentTime + 1.0);
+      chargeOsc.frequency.setValueAtTime(135, ac.currentTime);
+      chargeOsc.frequency.exponentialRampToValueAtTime(340, ac.currentTime + 1.0);
       chargeGain.gain.setValueAtTime(0.001, ac.currentTime);
-      chargeGain.gain.linearRampToValueAtTime(0.025, ac.currentTime + 0.15);
+      chargeGain.gain.linearRampToValueAtTime(0.022, ac.currentTime + 0.15);
       chargeOsc.connect(chargeGain);
       chargeGain.connect(ac.destination);
       chargeOsc.start();
@@ -111,10 +109,10 @@
       const osc = ac.createOscillator();
       const gain = ac.createGain();
       osc.type = 'triangle';
-      const startFreq = 260 + power * 180;
+      const startFreq = 240 + power * 170;
       osc.frequency.setValueAtTime(startFreq, now);
-      osc.frequency.exponentialRampToValueAtTime(75, now + 0.18 + power * 0.08);
-      gain.gain.setValueAtTime(0.022 + power * 0.018, now);
+      osc.frequency.exponentialRampToValueAtTime(72, now + 0.18 + power * 0.08);
+      gain.gain.setValueAtTime(0.02 + power * 0.016, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2 + power * 0.08);
       osc.connect(gain);
       gain.connect(ac.destination);
@@ -123,45 +121,14 @@
     } catch (_e) {}
   }
 
-  function lerp(a, b, t) {
-    return a + (b - a) * t;
-  }
-
-  function mixColor(t) {
-    const r = Math.round(lerp(0, 255, t));
-    const g = Math.round(lerp(194, 170, t));
-    const b = Math.round(lerp(199, 51, t));
-    return `${r}, ${g}, ${b}`;
-  }
-
-  function spawnPulse(x, y, power) {
-    const isAmber = state.hoverMix > 0.5 || power > 0.45;
-    const rgb = isAmber ? '255, 102, 117' : '255, 51, 71';
-
+  function spawnShockwave(x, y, power) {
     shockwaves.push({
       x,
       y,
-      r: 6,
-      maxR: 28 + power * 36,
-      alpha: 0.65 + power * 0.2,
-      rgb
+      r: 5,
+      maxR: 26 + power * 32,
+      alpha: 0.6 + power * 0.25
     });
-
-    const count = 5 + Math.round(power * 6);
-    for (let i = 0; i < count; i++) {
-      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-      const spd = 1.4 + Math.random() * (1.8 + power * 2.2);
-      particles.push({
-        x,
-        y,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd,
-        size: 1.8 + Math.random() * 1.4,
-        life: 1,
-        decay: 0.032 + Math.random() * 0.02,
-        rgb: i % 3 === 0 ? '255, 102, 117' : '255, 51, 71'
-      });
-    }
   }
 
   const INTERACTIVE_SELECTOR = 'a, button, select, [role="button"], .reveal-card, .skill-card, .achievement-card, .project-card';
@@ -179,7 +146,7 @@
     if (typeof window.gsap !== 'undefined') {
       window.gsap.to(state, {
         hoverMix: isInteractive ? 1 : 0,
-        duration: 0.26,
+        duration: 0.24,
         ease: 'power2.out',
         overwrite: 'auto'
       });
@@ -215,12 +182,12 @@
     stopChargeSound();
     const power = state.charge;
     playDischargeSound(power);
-    spawnPulse(state.tx, state.ty, power);
+    spawnShockwave(state.tx, state.ty, power);
 
     if (typeof window.gsap !== 'undefined') {
       window.gsap.to(state, {
         charge: 0,
-        duration: 0.3,
+        duration: 0.28,
         ease: 'power2.out',
         overwrite: 'auto'
       });
@@ -229,120 +196,103 @@
     }
   });
 
+  window.triggerEnergyOrbImpact = function triggerEnergyOrbImpact(x, y) {
+    const px = typeof x === 'number' ? x : state.tx;
+    const py = typeof y === 'number' ? y : state.ty;
+    state.hoverMix = 1;
+    playDischargeSound(0.6);
+    spawnShockwave(px, py, 0.65);
+  };
+
   function render() {
     ctx.clearRect(0, 0, width, height);
 
     if (state.visible) {
-      state.x += (state.tx - state.x) * 0.24;
-      state.y += (state.ty - state.y) * 0.24;
+      const dx = state.tx - state.x;
+      const dy = state.ty - state.y;
+      state.x += dx * 0.25;
+      state.y += dy * 0.25;
 
-      const spinBoost = 1 + state.charge * 2.4;
+      const spinBoost = 1 + state.charge * 2.2;
       state.angleCW += 0.022 * spinBoost;
-      state.angleCCW -= 0.031 * spinBoost;
 
-      trail.push({ x: state.x, y: state.y, alpha: 0.42 });
-      if (trail.length > 10) trail.shift();
-
-      const rgb = mixColor(state.hoverMix);
-
-      for (let i = 0; i < trail.length; i++) {
-        const pt = trail[i];
-        const frac = (i + 1) / trail.length;
-        ctx.fillStyle = `rgba(${rgb}, ${pt.alpha * frac * 0.35})`;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 1.2 + frac * 1.4, 0, Math.PI * 2);
-        ctx.fill();
-        pt.alpha *= 0.92;
+      const speed = Math.hypot(dx, dy);
+      if (speed > 0.6 || smokeTrail.length < 6) {
+        smokeTrail.push({
+          x: state.x + (Math.random() - 0.5) * 2.2,
+          y: state.y + (Math.random() - 0.5) * 2.2,
+          r: 4 + Math.min(4, speed * 0.12),
+          alpha: 0.22 + state.hoverMix * 0.08
+        });
+        if (smokeTrail.length > 14) smokeTrail.shift();
       }
 
-      const outerR = 13 + state.hoverMix * 4.5 + state.charge * 5;
-      const innerR = 8.5 + state.hoverMix * 1.5 - state.charge * 2.2;
+      for (let i = smokeTrail.length - 1; i >= 0; i--) {
+        const pt = smokeTrail[i];
+        pt.r += 0.25;
+        pt.alpha *= 0.88;
+        if (pt.alpha < 0.01) {
+          smokeTrail.splice(i, 1);
+          continue;
+        }
+        const smokeGrad = ctx.createRadialGradient(pt.x, pt.y, 0.5, pt.x, pt.y, pt.r);
+        smokeGrad.addColorStop(0, `rgba(220, 38, 38, ${pt.alpha})`);
+        smokeGrad.addColorStop(0.55, `rgba(153, 15, 36, ${pt.alpha * 0.55})`);
+        smokeGrad.addColorStop(1, 'rgba(8, 9, 11, 0)');
+        ctx.fillStyle = smokeGrad;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const outerR = 11.5 + state.hoverMix * 4 + state.charge * 4.5;
 
       ctx.save();
       ctx.translate(state.x, state.y);
       ctx.rotate(state.angleCW);
-      ctx.strokeStyle = `rgba(${rgb}, ${0.55 + state.charge * 0.3})`;
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = state.hoverMix > 0.5
+        ? `rgba(255, 51, 71, ${0.65 + state.charge * 0.25})`
+        : `rgba(153, 15, 36, ${0.75 + state.charge * 0.2})`;
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([8, 5]);
       ctx.beginPath();
       ctx.arc(0, 0, outerR, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
 
-      ctx.save();
-      ctx.translate(state.x, state.y);
-      ctx.rotate(state.angleCCW);
-      ctx.strokeStyle = `rgba(255, 102, 117, ${0.32 + state.hoverMix * 0.42 + state.charge * 0.25})`;
-      ctx.lineWidth = 1.1;
-      ctx.setLineDash([4, 5]);
-      ctx.beginPath();
-      ctx.arc(0, 0, Math.max(4, innerR), 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      const coreGrad = ctx.createRadialGradient(state.tx, state.ty, 0.5, state.tx, state.ty, 7 + state.charge * 6);
-      coreGrad.addColorStop(0, 'rgba(245, 247, 247, 0.95)');
-      coreGrad.addColorStop(0.4, `rgba(${rgb}, ${0.65 + state.charge * 0.3})`);
-      coreGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+      const glowR = 6.5 + state.hoverMix * 3 + state.charge * 5;
+      const coreGrad = ctx.createRadialGradient(state.tx, state.ty, 0.5, state.tx, state.ty, glowR);
+      coreGrad.addColorStop(0, 'rgba(255, 102, 117, 0.95)');
+      coreGrad.addColorStop(0.45, `rgba(220, 38, 38, ${0.68 + state.hoverMix * 0.22})`);
+      coreGrad.addColorStop(1, 'rgba(255, 51, 71, 0)');
       ctx.fillStyle = coreGrad;
       ctx.beginPath();
-      ctx.arc(state.tx, state.ty, 7 + state.charge * 6, 0, Math.PI * 2);
+      ctx.arc(state.tx, state.ty, glowR, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#F5F7F7';
+      ctx.fillStyle = state.hoverMix > 0.5 ? '#FF6675' : '#DC2626';
       ctx.beginPath();
-      ctx.arc(state.tx, state.ty, 2 + state.charge * 1.1, 0, Math.PI * 2);
+      ctx.arc(state.tx, state.ty, 2.2 + state.hoverMix * 0.6 + state.charge * 1.0, 0, Math.PI * 2);
       ctx.fill();
     }
 
     for (let i = shockwaves.length - 1; i >= 0; i--) {
       const sw = shockwaves[i];
-      sw.r += (sw.maxR - sw.r) * 0.18;
-      sw.alpha *= 0.89;
+      sw.r += (sw.maxR - sw.r) * 0.19;
+      sw.alpha *= 0.88;
       if (sw.alpha < 0.02) {
         shockwaves.splice(i, 1);
         continue;
       }
-      ctx.strokeStyle = `rgba(${sw.rgb}, ${sw.alpha})`;
+      ctx.strokeStyle = `rgba(255, 51, 71, ${sw.alpha})`;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vx *= 0.94;
-      p.vy *= 0.94;
-      p.life -= p.decay;
-      if (p.life <= 0) {
-        particles.splice(i, 1);
-        continue;
-      }
-      ctx.fillStyle = `rgba(${p.rgb}, ${p.life * 0.85})`;
-      ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
-    }
-
-    window.triggerEnergyOrbImpact = function triggerEnergyOrbImpact(x, y) {
-    const px = typeof x === 'number' ? x : state.tx;
-    const py = typeof y === 'number' ? y : state.ty;
-    state.hoverMix = 1;
-    playDischargeSound(0.65);
-    spawnPulse(px, py, 0.7);
-  };
-
-  requestAnimationFrame(render);
+    requestAnimationFrame(render);
   }
-
-  window.triggerEnergyOrbImpact = function triggerEnergyOrbImpact(x, y) {
-    const px = typeof x === 'number' ? x : state.tx;
-    const py = typeof y === 'number' ? y : state.ty;
-    state.hoverMix = 1;
-    playDischargeSound(0.65);
-    spawnPulse(px, py, 0.7);
-  };
 
   requestAnimationFrame(render);
 })();
