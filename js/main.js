@@ -402,13 +402,7 @@
   }
 
   function initScrollReveals() {
-    const xpBar = document.getElementById('xp-energy-bar');
-    const xpCounter = document.getElementById('xp-counter');
-    const xpTarget = parseInt(xpBar?.getAttribute('data-target') || '35', 10);
-
     if (prefersReducedMotion || !hasGSAP || !hasScrollTrigger) {
-      if (xpBar) xpBar.style.width = `${xpTarget}%`;
-      if (xpCounter) xpCounter.textContent = String(xpTarget);
       document.querySelectorAll('.skill-bar').forEach((bar) => {
         bar.style.width = `${bar.getAttribute('data-target') || 50}%`;
       });
@@ -479,36 +473,6 @@
         );
       }
     });
-
-    if (xpBar) {
-      gsap.to(xpBar, {
-        width: `${xpTarget}%`,
-        duration: 1.15,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: xpBar,
-          start: 'top 90%',
-          once: true
-        }
-      });
-    }
-
-    if (xpCounter) {
-      const counterObj = { val: 0 };
-      gsap.to(counterObj, {
-        val: xpTarget,
-        duration: 1.15,
-        ease: 'power2.out',
-        onUpdate: () => {
-          xpCounter.textContent = String(Math.round(counterObj.val));
-        },
-        scrollTrigger: {
-          trigger: xpCounter,
-          start: 'top 90%',
-          once: true
-        }
-      });
-    }
 
     document.querySelectorAll('.skill-bar').forEach((bar) => {
       const target = bar.getAttribute('data-target') || '50';
@@ -976,7 +940,106 @@
     });
   }
 
+  function initDeveloperJourney() {
+    const config = window.DEV_MILESTONES_CONFIG;
+    if (!config || !Array.isArray(config.milestones)) return;
+
+    const stageBadge = document.getElementById('journey-stage-badge');
+    const stageText = document.getElementById('journey-stage-text');
+    const nextObjEl = document.getElementById('journey-next-objective');
+    const countTextEl = document.getElementById('journey-count-text');
+    const pctCounterEl = document.getElementById('journey-pct-counter');
+    const segmentsWrap = document.getElementById('journey-segments');
+    const roadmapList = document.getElementById('journey-roadmap-list');
+
+    const total = config.milestones.length;
+    const completedCount = config.milestones.filter((m) => m.status === 'completed').length;
+    const pct = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+    const nextMilestone = config.milestones.find((m) => m.status === 'in_progress') || config.milestones.find((m) => m.status === 'upcoming');
+
+    if (stageText) stageText.textContent = config.stageLabel || 'STAGE 01';
+    if (nextObjEl && nextMilestone) nextObjEl.textContent = nextMilestone.title;
+    if (countTextEl) countTextEl.textContent = `${completedCount} / ${total} COMPLETED`;
+
+    if (segmentsWrap) {
+      segmentsWrap.innerHTML = '';
+      segmentsWrap.setAttribute('aria-valuenow', String(pct));
+      segmentsWrap.style.gridTemplateColumns = `repeat(${total}, minmax(0, 1fr))`;
+
+      config.milestones.forEach((m) => {
+        const seg = document.createElement('div');
+        seg.className = 'journey-segment';
+        if (m.status === 'completed') seg.classList.add('is-completed');
+        else if (m.status === 'in_progress') seg.classList.add('is-in-progress');
+        seg.title = `${m.title} — ${m.status.replace('_', ' ')}`;
+        segmentsWrap.appendChild(seg);
+      });
+    }
+
+    if (roadmapList) {
+      roadmapList.innerHTML = '';
+      config.milestones.forEach((m) => {
+        const li = document.createElement('li');
+        li.className = 'journey-milestone-item';
+        if (m.status === 'in_progress') li.classList.add('is-in-progress');
+
+        const statusLabel = m.status === 'completed' ? 'DONE' : m.status === 'in_progress' ? 'ACTIVE' : 'NEXT';
+        const statusColor = m.status === 'completed' ? 'text-glow' : m.status === 'in_progress' ? 'text-secondary' : 'text-on-surface-variant';
+
+        li.innerHTML = `<span class="font-body text-body-sm text-on-surface truncate">${m.title}</span><span class="font-mono text-mono-sm ${statusColor} shrink-0">${statusLabel}</span>`;
+        roadmapList.appendChild(li);
+      });
+    }
+
+    const prevStage = localStorage.getItem('dev_ascension_stage_completed');
+    const currentStageKey = `${config.stageLabel}:${completedCount}`;
+    if (prevStage && prevStage !== currentStageKey && stageBadge) {
+      stageBadge.classList.add('journey-stage-unlock');
+    }
+    localStorage.setItem('dev_ascension_stage_completed', currentStageKey);
+
+    if (prefersReducedMotion || !hasGSAP || !hasScrollTrigger) {
+      if (pctCounterEl) pctCounterEl.textContent = String(pct);
+      return;
+    }
+
+    const segments = segmentsWrap ? segmentsWrap.querySelectorAll('.journey-segment') : [];
+    if (segments.length > 0) {
+      window.gsap.from(segments, {
+        scaleX: 0,
+        opacity: 0.25,
+        duration: 0.45,
+        stagger: 0.09,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: segmentsWrap,
+          start: 'top 90%',
+          once: true
+        }
+      });
+    }
+
+    if (pctCounterEl) {
+      const obj = { val: 0 };
+      window.gsap.to(obj, {
+        val: pct,
+        duration: 1.05,
+        ease: 'power2.out',
+        onUpdate: () => {
+          pctCounterEl.textContent = String(Math.round(obj.val));
+        },
+        scrollTrigger: {
+          trigger: pctCounterEl,
+          start: 'top 90%',
+          once: true
+        }
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    initDeveloperJourney();
     initEditableSkills();
     initCursorSpotlight();
     initMagneticButtons();

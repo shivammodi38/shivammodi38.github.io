@@ -20,16 +20,17 @@
 
 ---
 
-### `// PLAYER PROFILE & CURRENT MISSION`
+### `// DEVELOPER JOURNEY & CURRENT MISSION`
 
 <table>
   <tr>
     <td width="56%" valign="top">
-      <h4>Role &amp; Learning Trajectory <code>DEMO XP</code></h4>
+      <h4>Role &amp; Learning Roadmap <code>STAGE 02 // BUILDER</code></h4>
       <ul>
         <li><strong>Current Role:</strong> 1st Year B.Tech CSE (AI &amp; ML)</li>
-        <li><strong>Learning Goals:</strong> DSA in C++, Python for ML, Open-Source</li>
-        <li><strong>Foundation Progression (Demonstration):</strong> <code>STAGE 01 // 35% DEMO</code></li>
+        <li><strong>Milestone Progress:</strong> <code>3 / 6 COMPLETED (50%)</code></li>
+        <li><strong>Completed:</strong> HTML5 &amp; CSS3, Core JavaScript &amp; DOM, Git &amp; GitHub Workflows</li>
+        <li><strong>Next Objective:</strong> Python &amp; C++ Problem Solving · Open-Source &amp; GSoC Readiness</li>
       </ul>
     </td>
     <td width="44%" valign="top">

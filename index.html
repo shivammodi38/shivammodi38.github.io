@@ -288,11 +288,12 @@
         <article class="reveal-card lg:col-span-7 bg-surface-container border border-outline rounded-lg p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-md card-glow-shadow">
           <header class="flex flex-wrap items-start justify-between gap-gutter-md">
             <div class="min-w-0">
-              <span class="font-mono text-mono-sm text-secondary uppercase">PLAYER PROFILE</span>
-              <h2 data-decode-text class="font-headline text-headline-sm md:text-headline-md text-on-surface mt-gutter-xs">Role &amp; Learning Trajectory</h2>
+              <span class="font-mono text-mono-sm text-secondary uppercase">DEVELOPER JOURNEY</span>
+              <h2 data-decode-text class="font-headline text-headline-sm md:text-headline-md text-on-surface mt-gutter-xs">Role &amp; Learning Roadmap</h2>
             </div>
-            <span role="status" class="shrink-0 whitespace-nowrap inline-flex items-center bg-surface-container-high text-warning border border-outline rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm">
-              <span>DEMO XP</span>
+            <span id="journey-stage-badge" role="status" class="shrink-0 whitespace-nowrap inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary-container border border-outline-glow rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-glow"></span>
+              <span id="journey-stage-text">STAGE 02 // BUILDER</span>
             </span>
           </header>
 
@@ -302,23 +303,20 @@
               <span class="font-title text-title-md text-on-surface">1st Year B.Tech CSE (AI &amp; ML)</span>
             </div>
             <div class="bg-surface-container-high border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-on-surface-variant uppercase">Learning Goals</span>
-              <span class="font-body text-body-md text-on-surface">DSA in C++, Python for ML, Open-Source</span>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Next Objective</span>
+              <span id="journey-next-objective" class="font-body text-body-md text-secondary">Python &amp; C++ Problem Solving</span>
             </div>
           </div>
 
-          <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
             <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-              <span class="font-label text-label-md text-on-surface">Foundation Progression (Demonstration)</span>
-              <span class="font-mono text-mono-sm text-secondary tabular-nums">
-                STAGE 01 // <span id="xp-counter" data-target="35">0</span>% DEMO
+              <span id="journey-summary-label" class="font-label text-label-md text-on-surface">Milestone Progression</span>
+              <span class="font-mono text-mono-sm text-glow tabular-nums">
+                <span id="journey-count-text">0 / 6 COMPLETED</span> · <span id="journey-pct-counter" class="text-secondary">0</span>%
               </span>
             </div>
-            <div class="w-full h-2.5 bg-surface-container-high border border-outline rounded-full overflow-hidden">
-              <div id="xp-energy-bar" class="xp-bar-fill h-full rounded-full" style="width: 0%;" data-target="35">
-                <span class="xp-bar-shimmer" aria-hidden="true"></span>
-              </div>
-            </div>
+            <div id="journey-segments" class="grid grid-cols-6 gap-gutter-xs" role="progressbar" aria-label="Developer journey milestone progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            <ul id="journey-roadmap-list" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs pt-gutter-xs"></ul>
           </div>
         </article>
 
@@ -930,6 +928,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
 
+  <script src="js/milestones.config.js" defer></script>
   <script src="js/particles.js" defer></script>
   <script src="js/github.js" defer></script>
   <script src="js/avatar-reconstruct.js" defer></script>
