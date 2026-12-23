@@ -4,8 +4,8 @@
   const PROJECT_DESTINATIONS = {
     caresphere: { live: 'https://shivammodi38.github.io/CareSphere/' },
     fasalbudget: { live: 'https://shivammodi38.github.io/fasalbudget/' },
-    techquest: { live: '' },
-    lastbell: { live: '' }
+    techquest: { live: 'https://github.com/shivammodi38/collage_web_site' },
+    lastbell: { live: 'https://github.com/shivammodi38?tab=repositories' }
   };
 
   let isPortalActive = false;

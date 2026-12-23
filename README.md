@@ -64,14 +64,14 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="./images/image_1.png" width="100%" alt="CareSphere preview" />
+      <img src="./images/caresphere.png" width="100%" alt="CareSphere preview" />
       <h4>CareSphere <code>QUEST 01</code></h4>
       <p>Patient-centric healthcare companion and triage dashboard focused on accessible symptom intake and clear appointment tracking.</p>
       <p><code>HTML</code> · <code>CSS</code> · <code>JavaScript</code></p>
       <p><a href="https://github.com/shivammodi38/CareSphere">GitHub</a> · <a href="https://shivammodi38.github.io/CareSphere/">Live Demo</a></p>
     </td>
     <td width="50%" valign="top">
-      <img src="./images/image_2.png" width="100%" alt="FasalBudget preview" />
+      <img src="./images/fasalbudget.png" width="100%" alt="FasalBudget preview" />
       <h4>FasalBudget <code>QUEST 02</code></h4>
       <p>Farm expense and seasonal yield budgeting tool helping small-scale growers track input costs and projected margins.</p>
       <p><code>Python</code> · <code>JavaScript</code> · <code>HTML/CSS</code></p>
@@ -80,14 +80,14 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="./images/image_3.png" width="100%" alt="TechQuest 2027 preview" />
+      <img src="./images/techquest.png" width="100%" alt="TechQuest 2027 preview" />
       <h4>TechQuest 2027 <code>QUEST 03</code></h4>
       <p>Event and competition hub built to organize technical tracks, team registrations, and schedule updates for student participants.</p>
       <p><code>HTML</code> · <code>CSS</code> · <code>JavaScript</code></p>
       <p><a href="https://github.com/shivammodi38/collage_web_site">GitHub</a> · <code>Repo Only</code></p>
     </td>
     <td width="50%" valign="top">
-      <img src="./images/image_4.png" width="100%" alt="The Last Bell preview" />
+      <img src="./images/lastbell.png" width="100%" alt="The Last Bell preview" />
       <h4>The Last Bell <code>QUEST 04</code></h4>
       <p>Interactive narrative web experience blending atmospheric visual storytelling with branching state-driven choices.</p>
       <p><code>JavaScript</code> · <code>HTML/CSS</code></p>

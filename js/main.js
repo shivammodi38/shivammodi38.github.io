@@ -920,8 +920,8 @@
       lastbell: {
         quest: 'QUEST 04',
         title: 'The Last Bell',
-        image: 'images/image_4.png',
-        alt: 'The Last Bell interactive narrative preview',
+        image: 'images/lastbell.png',
+        alt: 'The Last Bell repository preview',
         desc: 'Interactive narrative web experience blending atmospheric visual storytelling with branching state-driven choices.',
         highlights: [
           'State-machine narrative engine tracking player decisions across scenes',
