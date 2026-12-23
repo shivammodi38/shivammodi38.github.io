@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DEV ASCENSION — Developer portfolio and RPG-inspired progression system for Shivam Modi, 1st Year B.Tech CSE (AI & ML) student.">
+  <title>DEV ASCENSION — Shivam Modi | Developer Leveling System</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'background': '#090F10',
+            'card': '#0D191B',
+            'border': '#164447',
+            'accent': '#008B95',
+            'glow': '#00C2C7',
+            'text': '#F5F7F7',
+            'surface': '#090F10',
+            'on-surface': '#F5F7F7',
+            'surface-container': '#0D191B',
+            'on-surface-container': '#F5F7F7',
+            'surface-container-high': '#132326',
+            'on-surface-container-high': '#F5F7F7',
+            'surface-container-highest': '#1A2F33',
+            'on-surface-variant': '#9CAEB0',
+            'outline': '#164447',
+            'outline-variant': '#164447',
+            'outline-glow': '#00C2C7',
+            'primary': '#008B95',
+            'on-primary': '#090F10',
+            'primary-container': '#0A2E33',
+            'on-primary-container': '#F5F7F7',
+            'secondary': '#FFAA33',
+            'on-secondary': '#090F10',
+            'secondary-container': '#33220A',
+            'on-secondary-container': '#F5F7F7',
+            'success': '#34D399',
+            'on-success': '#090F10',
+            'warning': '#E8A04B',
+            'on-warning': '#090F10',
+            'error': '#FF897D',
+            'on-error': '#410002',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Orbitron"', 'sans-serif'],
+            'headline': ['"Orbitron"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '300ms',
+            'hud-orbit': '18000ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'hud-orbit': 'linear',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div id="boot-overlay" class="boot-overlay" role="dialog" aria-modal="true" aria-label="System boot sequence">
+    <div class="boot-frame">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-glow hud-pulse-teal"></span>
+          <span class="font-mono text-mono-sm text-glow tracking-widest">DEV ASCENSION // SYS.BOOT</span>
+        </div>
+        <button id="boot-skip-btn" type="button" class="font-mono text-mono-sm text-on-surface-variant hover:text-secondary border border-outline hover:border-secondary rounded px-gutter-sm py-gutter-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          SKIP [ESC]
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <p id="boot-status-text" class="font-headline text-headline-sm text-on-surface tracking-wider">INITIALIZING TELEMETRY...</p>
+        <div class="w-full h-1.5 bg-surface-container-high border border-outline rounded-full overflow-hidden">
+          <div id="boot-progress-bar" class="h-full bg-gradient-to-r from-primary via-glow to-secondary rounded-full" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+        <span>SHIVAM MODI // B.TECH CSE (AI &amp; ML)</span>
+        <span id="boot-percent" class="tabular-nums text-secondary">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="dynamic-bg-wash" class="dynamic-bg-wash" aria-hidden="true"></div>
+  <div id="ambient-cursor-spotlight" class="ambient-cursor-spotlight" aria-hidden="true"></div>
+
+  <svg id="bg-circuit-layer" class="bg-circuit-layer" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path class="circuit-trace" d="M 40 120 L 40 280 L 95 335 L 95 520" />
+    <path class="circuit-pulse" d="M 40 120 L 40 280 L 95 335 L 95 520" />
+    <path class="circuit-trace" d="M 1400 180 L 1400 390 L 1345 445 L 1345 680" />
+    <path class="circuit-pulse circuit-pulse-amber" d="M 1400 180 L 1400 390 L 1345 445 L 1345 680" />
+    <path class="circuit-trace" d="M 70 640 L 70 760 L 140 830" />
+    <path class="circuit-pulse" d="M 70 640 L 70 760 L 140 830" />
+    <path class="circuit-trace" d="M 1370 60 L 1370 150 L 1290 230" />
+    <path class="circuit-pulse circuit-pulse-amber" d="M 1370 60 L 1370 150 L 1290 230" />
+  </svg>
+
+  <div class="min-h-screen flex flex-col relative z-10">
+
+    <header class="sticky top-0 z-40 glass-nav bg-surface/85 border-b border-outline">
+      <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md md:gap-gutter-lg">
+        <a href="#overview" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded shrink-0">
+          <span class="w-8 h-8 rounded bg-primary-container border border-outline-glow flex items-center justify-center">
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">deployed_code</span>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface tracking-wider">DEV ASCENSION</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#overview" data-nav-section="overview" class="nav-link is-active font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Overview</a>
+          <a href="#skills" data-nav-section="skills" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Skills</a>
+          <a href="#projects" data-nav-section="projects" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Projects</a>
+          <a href="#github" data-nav-section="github" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">GitHub</a>
+          <a href="#achievements" data-nav-section="achievements" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Achievements</a>
+          <a href="#contact" data-nav-section="contact" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="#contact" data-magnetic class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-md md:text-label-lg px-gutter-sm md:px-gutter-md py-gutter-xs md:py-gutter-sm rounded border border-outline-glow transition-colors duration-state-change hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span>Resume</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-9 h-9 bg-surface-container-high text-on-surface rounded border border-outline hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" class="mobile-drawer md:hidden border-t border-outline bg-surface-container/95 px-gutter-md">
+        <div class="py-gutter-md flex flex-col gap-gutter-sm">
+          <a href="#overview" data-nav-section="overview" class="mobile-nav-link font-label text-label-lg text-on-surface py-gutter-xs">Overview</a>
+          <a href="#skills" data-nav-section="skills" class="mobile-nav-link font-label text-label-lg text-on-surface-variant py-gutter-xs">Skills</a>
+          <a href="#projects" data-nav-section="projects" class="mobile-nav-link font-label text-label-lg text-on-surface-variant py-gutter-xs">Projects</a>
+          <a href="#github" data-nav-section="github" class="mobile-nav-link font-label text-label-lg text-on-surface-variant py-gutter-xs">GitHub</a>
+          <a href="#achievements" data-nav-section="achievements" class="mobile-nav-link font-label text-label-lg text-on-surface-variant py-gutter-xs">Achievements</a>
+          <a href="#contact" data-nav-section="contact" class="mobile-nav-link font-label text-label-lg text-on-surface-variant py-gutter-xs">Contact</a>
+        </div>
+      </nav>
+
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-section flex flex-col gap-gutter-xl md:gap-section">
+
+      <section id="overview" data-bg-section="overview" class="relative grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center py-gutter-sm">
+        <div class="hero-ambient-glow absolute -inset-x-8 -inset-y-12" data-parallax="0.08" aria-hidden="true"></div>
+        <canvas id="hero-particles-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+        <div id="hero-scan-line" class="hero-scan-line" aria-hidden="true"></div>
+
+        <div class="lg:col-span-7 order-2 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left gap-gutter-lg min-w-0 relative z-10" data-parallax="0.16">
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-gutter-sm hero-stagger">
+            <span role="status" class="inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary-container border border-outline-glow rounded-full px-gutter-md py-gutter-xs font-mono text-mono-sm">
+              <span class="w-2 h-2 rounded-full bg-outline-glow shrink-0 hud-pulse-teal"></span>
+              <span>DEV LEVELING SYSTEM</span>
+            </span>
+            <span role="status" class="inline-flex items-center gap-gutter-xs bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-md py-gutter-xs font-mono text-mono-sm">
+              <span>CSE AI &amp; ML STUDENT</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h1 id="hero-title" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              <span class="hero-mask-line"><span class="hero-mask-inner">SHIVAM</span></span>
+              <span class="hero-mask-line"><span class="hero-mask-inner">MODI</span></span>
+            </h1>
+            <p class="hero-stagger font-title text-title-md md:text-title-lg text-secondary">
+              First-Year B.Tech CSE (AI &amp; ML) Builder
+            </p>
+          </div>
+
+          <p class="hero-stagger font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Designing and engineering practical web applications, AI-assisted workflows, and foundational software systems. Tracking real milestones from first-year coursework to open-source readiness.
+          </p>
+
+          <div class="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-gutter-md pt-gutter-xs w-full sm:w-auto">
+            <a href="#projects" data-magnetic class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded border border-primary transition-colors duration-state-change hover:bg-secondary hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span>View Projects</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#contact" data-magnetic class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded border border-outline transition-colors duration-state-change hover:border-primary hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span>Contact</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 order-1 lg:order-2 flex items-center justify-center relative z-10">
+          <div id="hud-stage" class="hud-stage relative w-[240px] h-[240px] sm:w-[320px] sm:h-[320px] lg:w-[380px] lg:h-[380px] flex items-center justify-center">
+            <div id="hud-3d-wrap" class="hud-3d-wrap relative w-full h-full flex items-center justify-center">
+              <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+                <span class="hud-pulse-amber absolute top-6 left-10 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                <span class="hud-pulse-teal absolute bottom-10 right-8 w-1.5 h-1.5 rounded-full bg-glow"></span>
+                <span class="hud-pulse-teal absolute top-16 right-6 w-1 h-1 rounded-full bg-on-primary-container"></span>
+              </div>
+
+              <div id="hud-beam-sweep" class="hud-beam-sweep" aria-hidden="true"></div>
+
+              <svg id="hud-outer-ring" data-parallax="-0.12" viewBox="0 0 380 380" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                <circle cx="190" cy="190" r="180" fill="none" stroke="#164447" stroke-width="1.5" stroke-dasharray="10 8"></circle>
+                <circle class="hud-pulse-teal" cx="190" cy="190" r="168" fill="none" stroke="#00C2C7" stroke-width="1.5" stroke-dasharray="70 190" stroke-linecap="round" opacity="0.8"></circle>
+              </svg>
+
+              <svg id="hud-inner-ring" data-parallax="-0.20" viewBox="0 0 380 380" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                <circle class="hud-pulse-amber" cx="190" cy="190" r="150" fill="none" stroke="#FFAA33" stroke-width="1" stroke-dasharray="2 10" opacity="0.65"></circle>
+                <path d="M 190 28 L 190 40 M 190 340 L 190 352 M 28 190 L 40 190 M 340 190 L 352 190" stroke="#FFAA33" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+
+              <div id="avatar-float" data-parallax="-0.28" class="relative z-10 w-[168px] h-[168px] sm:w-[220px] sm:h-[220px] lg:w-[264px] lg:h-[264px] rounded-full overflow-hidden border border-primary bg-surface-container card-glow-shadow">
+                <div id="avatar-breath" class="relative w-full h-full">
+                  <img id="avatar-img" src="assets/avatar.png" alt="Developer avatar of Shivam Modi in a dark futuristic jacket" class="w-full h-full object-cover select-none opacity-0">
+                  <canvas id="avatar-reconstruct-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+                </div>
+              </div>
+
+              <div class="hidden sm:flex absolute -bottom-2 z-20 bg-surface-container/95 glass-nav border border-outline-glow rounded-full px-gutter-md py-gutter-xs items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-success hud-pulse-teal"></span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">SYSTEM: ONLINE // B.TECH Y1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Player Profile and Current Focus" data-bg-section="overview" class="section-group grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <article class="reveal-card lg:col-span-7 bg-surface-container border border-outline rounded-lg p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-md card-glow-shadow">
+          <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-secondary uppercase">PLAYER PROFILE</span>
+              <h2 data-decode-text class="font-headline text-headline-sm md:text-headline-md text-on-surface mt-gutter-xs">Role &amp; Learning Trajectory</h2>
+            </div>
+            <span role="status" class="shrink-0 whitespace-nowrap inline-flex items-center bg-surface-container-high text-warning border border-outline rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+              <span>DEMO XP</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="bg-surface-container-high border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Current Role</span>
+              <span class="font-title text-title-md text-on-surface">1st Year B.Tech CSE (AI &amp; ML)</span>
+            </div>
+            <div class="bg-surface-container-high border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Learning Goals</span>
+              <span class="font-body text-body-md text-on-surface">DSA in C++, Python for ML, Open-Source</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface">Foundation Progression (Demonstration)</span>
+              <span class="font-mono text-mono-sm text-secondary tabular-nums">
+                STAGE 01 // <span id="xp-counter" data-target="35">0</span>% DEMO
+              </span>
+            </div>
+            <div class="w-full h-2.5 bg-surface-container-high border border-outline rounded-full overflow-hidden">
+              <div id="xp-energy-bar" class="xp-bar-fill h-full rounded-full" style="width: 0%;" data-target="35">
+                <span class="xp-bar-shimmer" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal-card animated-border-card lg:col-span-5 bg-surface-container border border-outline-glow rounded-lg p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-md card-glow-shadow">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-secondary uppercase">CURRENT MISSION</span>
+              <h2 data-decode-text class="font-headline text-headline-sm md:text-headline-md text-on-surface mt-gutter-xs">GSoC Preparation</h2>
+            </div>
+            <span class="w-9 h-9 rounded-md bg-primary-container border border-outline-glow flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-secondary" aria-hidden="true">rocket_launch</span>
+            </span>
+          </header>
+
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Exploring beginner-friendly open-source repositories, practicing clean Git pull-request workflows, and strengthening core Python and C++ problem solving.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface border border-outline rounded-full px-gutter-sm py-gutter-xs">Open Source</span>
+            <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface border border-outline rounded-full px-gutter-sm py-gutter-xs">Git Workflows</span>
+            <span class="font-mono text-mono-sm bg-primary-container text-on-primary-container border border-outline-glow rounded-full px-gutter-sm py-gutter-xs">Active Focus</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="skills" data-bg-section="skills" class="section-group flex flex-col gap-gutter-lg">
+        <div class="section-header-reveal flex flex-wrap items-end justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+          <div>
+            <span class="font-mono text-mono-sm text-secondary uppercase">CAPABILITY MATRIX</span>
+            <h2 data-decode-text class="font-headline text-display-md-mobile md:text-headline-lg text-on-surface mt-gutter-xs">Skill System &amp; Tree</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-label text-label-sm text-on-surface-variant">Owner-editable qualitative levels</span>
+            <button id="toggle-skill-edit" type="button" aria-pressed="false" data-magnetic class="inline-flex items-center gap-gutter-xs bg-surface-container-high text-on-surface font-label text-label-md px-gutter-md py-gutter-xs rounded border border-outline hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">tune</span>
+              <span id="toggle-skill-edit-label">Edit Levels</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <article class="reveal-card lg:col-span-5 bg-surface-container border border-outline rounded-lg p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-lg text-on-surface">Connected Skill Tree</h3>
+              <span class="font-mono text-mono-sm text-secondary">3 TIERS // INTERACTIVE</span>
+            </header>
+
+            <div class="w-full bg-surface-container-high border border-outline rounded-md p-gutter-md">
+              <svg id="skill-tree-svg" viewBox="0 0 420 290" class="w-full h-auto" role="group" aria-label="Interactive connected skill tree linking core foundations, web technologies, and systems">
+                <path id="conn-core-web" class="skill-tree-connector" d="M 210 48 L 105 128" stroke="#008B95" stroke-width="2" fill="none"></path>
+                <path id="conn-core-py" class="skill-tree-connector" d="M 210 48 L 315 128" stroke="#008B95" stroke-width="2" fill="none"></path>
+                <path id="conn-web-ui" class="skill-tree-connector" d="M 105 164 L 75 236" stroke="#008B95" stroke-width="2" fill="none"></path>
+                <path id="conn-web-git" class="skill-tree-connector" d="M 105 164 L 201 236" stroke="#008B95" stroke-width="2" fill="none"></path>
+                <path id="conn-py-aiml" class="skill-tree-connector" d="M 315 164 L 336 236" stroke="#008B95" stroke-width="2" fill="none"></path>
+
+                <circle class="skill-pulse-dot" r="3" fill="#00C2C7" opacity="0.9">
+                  <animateMotion dur="3.4s" repeatCount="indefinite" path="M 210 48 L 105 128" />
+                </circle>
+                <circle class="skill-pulse-dot" r="3" fill="#FFAA33" opacity="0.9">
+                  <animateMotion dur="3.8s" begin="0.8s" repeatCount="indefinite" path="M 210 48 L 315 128" />
+                </circle>
+                <circle class="skill-pulse-dot" r="2.5" fill="#FFAA33" opacity="0.85">
+                  <animateMotion dur="3.1s" begin="1.4s" repeatCount="indefinite" path="M 105 164 L 75 236" />
+                </circle>
+                <circle class="skill-pulse-dot" r="2.5" fill="#00C2C7" opacity="0.85">
+                  <animateMotion dur="3.6s" begin="1.9s" repeatCount="indefinite" path="M 315 164 L 336 236" />
+                </circle>
+
+                <g class="skill-tree-node is-active" tabindex="0" role="button" aria-pressed="true" data-skill-node="core">
+                  <rect x="135" y="14" width="150" height="36" rx="8" fill="#0A2E33" stroke="#00C2C7" stroke-width="1.5"></rect>
+                  <text x="210" y="37" text-anchor="middle" fill="#F5F7F7" font-family="Orbitron, sans-serif" font-size="11" font-weight="600">CSE CORE</text>
+                </g>
+
+                <g class="skill-tree-node" tabindex="0" role="button" aria-pressed="false" data-skill-node="web">
+                  <rect x="35" y="128" width="140" height="36" rx="8" fill="#0D191B" stroke="#164447" stroke-width="1.5"></rect>
+                  <text x="105" y="151" text-anchor="middle" fill="#F5F7F7" font-family="Inter, sans-serif" font-size="12" font-weight="600">HTML / CSS / JS</text>
+                </g>
+
+                <g class="skill-tree-node" tabindex="0" role="button" aria-pressed="false" data-skill-node="python-cpp">
+                  <rect x="245" y="128" width="140" height="36" rx="8" fill="#0D191B" stroke="#164447" stroke-width="1.5"></rect>
+                  <text x="315" y="151" text-anchor="middle" fill="#F5F7F7" font-family="Inter, sans-serif" font-size="12" font-weight="600">Python &amp; C++</text>
+                </g>
+
+                <g class="skill-tree-node is-amber-active" tabindex="0" role="button" aria-pressed="false" data-skill-node="ui">
+                  <rect x="18" y="236" width="114" height="34" rx="8" fill="#0D191B" stroke="#FFAA33" stroke-width="1"></rect>
+                  <text x="75" y="257" text-anchor="middle" fill="#FFAA33" font-family="JetBrains Mono, monospace" font-size="11">UI Systems</text>
+                </g>
+
+                <g class="skill-tree-node" tabindex="0" role="button" aria-pressed="false" data-skill-node="git">
+                  <rect x="144" y="236" width="114" height="34" rx="8" fill="#0D191B" stroke="#164447" stroke-width="1"></rect>
+                  <text x="201" y="257" text-anchor="middle" fill="#9CAEB0" font-family="JetBrains Mono, monospace" font-size="11">Git / GitHub</text>
+                </g>
+
+                <g class="skill-tree-node" tabindex="0" role="button" aria-pressed="false" data-skill-node="aiml">
+                  <rect x="270" y="236" width="132" height="34" rx="8" fill="#0D191B" stroke="#00C2C7" stroke-width="1"></rect>
+                  <text x="336" y="257" text-anchor="middle" fill="#00C2C7" font-family="JetBrains Mono, monospace" font-size="11">AI &amp; ML Path</text>
+                </g>
+              </svg>
+            </div>
+
+            <div id="skill-node-detail" class="bg-surface-container-high border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="node-detail-title" class="font-title text-title-sm text-on-surface">CSE Core Foundations</span>
+                <span id="node-detail-tier" class="font-mono text-mono-sm text-secondary">TIER 01 // ACTIVE</span>
+              </div>
+              <p id="node-detail-desc" class="font-body text-body-sm text-on-surface-variant">
+                First-year engineering logic, problem decomposition, and algorithmic thinking. Click any node above to inspect its progression branch.
+              </p>
+            </div>
+          </article>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" id="skills-grid">
+            <article class="skill-card reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-primary transition-colors duration-state-change" data-skill-group="python-cpp aiml">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface">Python</h3>
+                <select aria-label="Python learning level" class="skill-level-select bg-surface-container-high text-secondary border border-outline rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm focus:border-primary focus:ring-0" data-bar-id="bar-python" data-skill-key="python">
+                  <option value="35">Foundational</option>
+                  <option value="60" selected>Building</option>
+                  <option value="85">Proficient</option>
+                </select>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Core scripting, problem solving, and AI/ML library exploration.</p>
+              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                <div id="bar-python" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="60">
+                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="skill-card reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-primary transition-colors duration-state-change" data-skill-group="web ui">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface">JavaScript</h3>
+                <select aria-label="JavaScript learning level" class="skill-level-select bg-surface-container-high text-secondary border border-outline rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm focus:border-primary focus:ring-0" data-bar-id="bar-js" data-skill-key="js">
+                  <option value="35">Foundational</option>
+                  <option value="55" selected>Building</option>
+                  <option value="85">Proficient</option>
+                </select>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">DOM interactions, async fetch patterns, and UI state logic.</p>
+              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                <div id="bar-js" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="55">
+                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="skill-card reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-primary transition-colors duration-state-change" data-skill-group="web ui">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface">HTML</h3>
+                <select aria-label="HTML learning level" class="skill-level-select bg-surface-container-high text-secondary border border-outline rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm focus:border-primary focus:ring-0" data-bar-id="bar-html" data-skill-key="html">
+                  <option value="40">Foundational</option>
+                  <option value="70" selected>Practical</option>
+                  <option value="90">Proficient</option>
+                </select>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Semantic document structure and accessible landmarks.</p>
+              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                <div id="bar-html" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="70">
+                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="skill-card reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-primary transition-colors duration-state-change" data-skill-group="web ui">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface">CSS</h3>
+                <select aria-label="CSS learning level" class="skill-level-select bg-surface-container-high text-secondary border border-outline rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm focus:border-primary focus:ring-0" data-bar-id="bar-css" data-skill-key="css">
+                  <option value="40">Foundational</option>
+                  <option value="65" selected>Practical</option>
+                  <option value="90">Proficient</option>
+                </select>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Responsive CSS Grid, Flexbox, and dark-mode design tokens.</p>
+              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                <div id="bar-css" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="65">
+                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="skill-card reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-primary transition-colors duration-state-change" data-skill-group="git">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface">Git / GitHub</h3>
+                <select aria-label="Git and GitHub learning level" class="skill-level-select bg-surface-container-high text-secondary border border-outline rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm focus:border-primary focus:ring-0" data-bar-id="bar-git" data-skill-key="git">
+                  <option value="35">Foundational</option>
+                  <option value="60" selected>Building</option>
+                  <option value="85">Proficient</option>
+                </select>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Branching, commits, pull requests, and GitHub Pages deployment.</p>
+              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                <div id="bar-git" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="60">
+                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="skill-card reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-primary transition-colors duration-state-change" data-skill-group="core python-cpp">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface">C++</h3>
+                <select aria-label="C++ learning level" class="skill-level-select bg-surface-container-high text-secondary border border-outline rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm focus:border-primary focus:ring-0" data-bar-id="bar-cpp" data-skill-key="cpp">
+                  <option value="35" selected>Foundational</option>
+                  <option value="60">Building</option>
+                  <option value="85">Proficient</option>
+                </select>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Structured programming, memory fundamentals, and DSA practice.</p>
+              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                <div id="bar-cpp" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="35">
+                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" data-bg-section="projects" class="section-group flex flex-col gap-gutter-lg">
+        <div class="section-header-reveal flex flex-wrap items-end justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+          <div>
+            <span class="font-mono text-mono-sm text-secondary uppercase">ACTIVE LOG</span>
+            <h2 data-decode-text class="font-headline text-display-md-mobile md:text-headline-lg text-on-surface mt-gutter-xs">Project Quests</h2>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">4 FEATURED BUILDS</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="project-card animated-border-card reveal-card bg-surface-container border border-outline rounded-lg overflow-hidden flex flex-col justify-between card-glow-shadow" data-tilt-card data-repo-match="caresphere">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="relative z-10">
+              <div class="project-thumb-wrap border-b border-outline">
+                <img src="images/image_1.png" alt="CareSphere dark healthcare interface preview" loading="lazy" class="project-thumb w-full h-44 sm:h-48 object-cover">
+              </div>
+              <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-on-surface">CareSphere</h3>
+                  <span class="font-mono text-mono-sm text-secondary">QUEST 01</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Patient-centric healthcare companion and triage dashboard focused on accessible symptom intake and clear appointment tracking.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                  <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">HTML</span>
+                  <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">CSS</span>
+                  <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">JavaScript</span>
+                </div>
+
+                <div class="project-details-panel" id="details-caresphere">
+                  <div class="pt-gutter-sm border-t border-outline/70 flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-glow">QUEST BRIEF // ARCHITECTURE</span>
+                    <p class="font-body text-body-sm text-on-surface-variant">
+                      Structured symptom intake flow with responsive triage status cards, accessible form validation, and modular vanilla JS state updates.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <footer class="relative z-10 px-gutter-md md:px-gutter-lg py-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <a href="https://github.com/shivammodi38/CareSphere" target="_blank" rel="noopener noreferrer" data-project-github class="inline-flex items-center gap-gutter-xs bg-surface-container-high text-on-surface font-label text-label-md px-gutter-md py-gutter-xs rounded border border-outline hover:border-primary transition-colors duration-state-change">
+                  <span>GitHub</span>
+                </a>
+                <a href="https://shivammodi38.github.io/CareSphere/" target="_blank" rel="noopener noreferrer" data-project-demo class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary font-label text-label-md px-gutter-md py-gutter-xs rounded border border-primary hover:bg-secondary hover:border-secondary transition-colors duration-state-change">
+                  <span>Live Demo</span>
+                </a>
+              </div>
+              <button type="button" class="project-details-toggle inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-gutter-xs py-gutter-xs" aria-expanded="false" aria-controls="details-caresphere">
+                <span>Details</span>
+                <span class="material-symbols-outlined text-title-sm transition-transform duration-200" aria-hidden="true">expand_more</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="project-card animated-border-card reveal-card bg-surface-container border border-outline rounded-lg overflow-hidden flex flex-col justify-between card-glow-shadow" data-tilt-card data-repo-match="fasalbudget">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="relative z-10">
+              <div class="project-thumb-wrap border-b border-outline">
+                <img src="images/image_2.png" alt="FasalBudget agritech analytics preview" loading="lazy" class="project-thumb w-full h-44 sm:h-48 object-cover">
+              </div>
+              <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-on-surface">FasalBudget</h3>
+                  <span class="font-mono text-mono-sm text-secondary">QUEST 02</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Farm expense and seasonal yield budgeting tool helping small-scale growers track input costs and projected margins.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                  <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">Python</span>
+                  <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">JavaScript</span>
+                  <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">HTML/CSS</span>
+                </div>
+
+                <div class="project-details-panel" id="details-fasalbudget">
+                  <div class="pt-gutter-sm border-t border-outline/70 flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-glow">QUEST BRIEF // ARCHITECTURE</span>
+                    <p class="font-body text-body-sm text-on-surface-variant">
+                      Categorizes seed, fertilizer, and labor expenses against seasonal harvest estimates to visualize net margin projections cleanly.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <footer class="relative z-10 px-gutter-md md:px-gutter-lg py-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <a href="https://github.com/shivammodi38/fasalbudget" target="_blank" rel="noopener noreferrer" data-project-github class="inline-flex items-center gap-gutter-xs bg-surface-container-high text-on-surface font-label text-label-md px-gutter-md py-gutter-xs rounded border border-outline hover:border-primary transition-colors duration-state-change">
+                  <span>GitHub</span>
+                </a>
+                <a href="https://shivammodi38.github.io/fasalbudget/" target="_blank" rel="noopener noreferrer" data-project-demo class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary font-label text-label-md px-gutter-md py-gutter-xs rounded border border-primary hover:bg-secondary hover:border-secondary transition-colors duration-state-change">
+                  <span>Live Demo</span>
+                </a>
+              </div>
+              <button type="button" class="project-details-toggle inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-gutter-xs py-gutter-xs" aria-expanded="false" aria-controls="details-fasalbudget">
+                <span>Details</span>
+                <span class="material-symbols-outlined text-title-sm transition-transform duration-200" aria-hidden="true">expand_more</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="project-card animated-border-card reveal-card bg-surface-container border border-outline rounded-lg overflow-hidden flex flex-col justify-between card-glow-shadow" data-tilt-card data-repo-match="collage_web_site">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="relative z-10">
+              <div class="project-thumb-wrap border-b border-outline">
+                <img src="images/image_3.png" alt="TechQuest 2027 symposium portal preview" loading="lazy" class="project-thumb w-full h-44 sm:h-48 object-cover">
+              </div>
+              <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-on-surface">TechQuest 2027</h3>
+                  <span class="font-mono text-mono-sm text-secondary">QUEST 03</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Event and competition hub built to organize technical tracks, team registrations, and schedule updates for student participants.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                  <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">HTML</span>
+                  <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">CSS</span>
+                  <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">JavaScript</span>
+                </div>
+
+                <div class="project-details-panel" id="details-techquest">
+                  <div class="pt-gutter-sm border-t border-outline/70 flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-glow">QUEST BRIEF // ARCHITECTURE</span>
+                    <p class="font-body text-body-sm text-on-surface-variant">
+                      Multi-track event portal featuring responsive schedule filtering, team registration workflows, and mobile-first navigation.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <footer class="relative z-10 px-gutter-md md:px-gutter-lg py-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <a href="https://github.com/shivammodi38/collage_web_site" target="_blank" rel="noopener noreferrer" data-project-github class="inline-flex items-center gap-gutter-xs bg-surface-container-high text-on-surface font-label text-label-md px-gutter-md py-gutter-xs rounded border border-outline hover:border-primary transition-colors duration-state-change">
+                  <span>GitHub</span>
+                </a>
+                <span class="font-mono text-mono-sm text-on-surface-variant px-gutter-xs">Repo Only</span>
+              </div>
+              <button type="button" class="project-details-toggle inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-gutter-xs py-gutter-xs" aria-expanded="false" aria-controls="details-techquest">
+                <span>Details</span>
+                <span class="material-symbols-outlined text-title-sm transition-transform duration-200" aria-hidden="true">expand_more</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="project-card animated-border-card reveal-card bg-surface-container border border-outline rounded-lg overflow-hidden flex flex-col justify-between card-glow-shadow" data-tilt-card data-repo-match="last-bell">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="relative z-10">
+              <div class="project-thumb-wrap border-b border-outline">
+                <img src="images/image_4.png" alt="The Last Bell atmospheric twilight corridor preview" loading="lazy" class="project-thumb w-full h-44 sm:h-48 object-cover">
+              </div>
+              <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-on-surface">The Last Bell</h3>
+                  <span class="font-mono text-mono-sm text-secondary">QUEST 04</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Interactive narrative web experience blending atmospheric visual storytelling with branching state-driven choices.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                  <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">JavaScript</span>
+                  <span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">HTML/CSS</span>
+                </div>
+
+                <div class="project-details-panel" id="details-lastbell">
+                  <div class="pt-gutter-sm border-t border-outline/70 flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-glow">QUEST BRIEF // ARCHITECTURE</span>
+                    <p class="font-body text-body-sm text-on-surface-variant">
+                      State-machine narrative engine tracking player choices, scene transitions, and atmospheric lighting cues in pure JavaScript.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <footer class="relative z-10 px-gutter-md md:px-gutter-lg py-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <a href="https://github.com/shivammodi38" target="_blank" rel="noopener noreferrer" data-project-github class="inline-flex items-center gap-gutter-xs bg-surface-container-high text-on-surface font-label text-label-md px-gutter-md py-gutter-xs rounded border border-outline hover:border-primary transition-colors duration-state-change">
+                  <span>GitHub</span>
+                </a>
+                <span class="font-mono text-mono-sm text-on-surface-variant px-gutter-xs">Repo Only</span>
+              </div>
+              <button type="button" class="project-details-toggle inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-gutter-xs py-gutter-xs" aria-expanded="false" aria-controls="details-lastbell">
+                <span>Details</span>
+                <span class="material-symbols-outlined text-title-sm transition-transform duration-200" aria-hidden="true">expand_more</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <section id="github" data-bg-section="github" class="section-group flex flex-col gap-gutter-lg">
+        <div class="section-header-reveal flex flex-wrap items-end justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+          <div>
+            <span class="font-mono text-mono-sm text-secondary uppercase">TELEMETRY MODULE</span>
+            <h2 data-decode-text class="font-headline text-display-md-mobile md:text-headline-lg text-on-surface mt-gutter-xs">GitHub Activity</h2>
+          </div>
+          <span id="github-status-badge" class="font-mono text-mono-sm bg-surface-container-high text-warning border border-outline rounded-full px-gutter-md py-gutter-xs">
+            CONNECTING // @shivammodi38
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-gutter-md">
+            <article class="reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Repositories</span>
+                <p id="gh-repos-count" class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">--</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">PUBLIC</span>
+            </article>
+            <article class="reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Followers</span>
+                <p id="gh-followers-count" class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">--</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">NETWORK</span>
+            </article>
+            <article class="reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Total Stars</span>
+                <p id="gh-stars-count" class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">--</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">STARS</span>
+            </article>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <article class="reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 id="gh-heatmap-title" class="font-title text-title-md text-on-surface">Recent Public Activity Matrix</h3>
+                <span id="gh-heatmap-subtitle" class="font-mono text-mono-sm text-on-surface-variant">12-WEEK PUBLIC EVENTS</span>
+              </div>
+              <div id="gh-heatmap-grid" class="grid grid-cols-12 gap-gutter-xs" aria-label="GitHub recent public activity matrix"></div>
+              <p id="gh-error-note" hidden class="font-mono text-mono-sm text-warning"></p>
+            </article>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <article class="reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-sm text-on-surface">Language Distribution</h3>
+                  <span id="gh-lang-status" class="font-mono text-mono-sm text-on-surface-variant">LIVE REPOS</span>
+                </div>
+                <div class="relative h-32 w-full">
+                  <canvas id="gh-lang-chart" aria-label="GitHub repository language distribution chart"></canvas>
+                </div>
+                <div id="gh-lang-legend" class="flex flex-wrap gap-gutter-sm font-mono text-mono-sm text-on-surface-variant"></div>
+              </article>
+
+              <article class="reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-sm text-on-surface">Activity Trends</h3>
+                  <span id="gh-trend-status" class="font-mono text-mono-sm text-on-surface-variant">PUBLIC EVENTS</span>
+                </div>
+                <div class="relative h-32 w-full">
+                  <canvas id="gh-activity-chart" aria-label="GitHub public activity trends chart"></canvas>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="achievements" data-bg-section="achievements" class="section-group grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="section-header-reveal border-b border-outline pb-gutter-sm">
+            <span class="font-mono text-mono-sm text-secondary uppercase">VERIFIED RECORDS</span>
+            <h2 data-decode-text class="font-headline text-display-md-mobile md:text-headline-lg text-on-surface mt-gutter-xs">Achievements</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <article class="achievement-card reveal-card bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm hover:border-warning transition-colors duration-state-change">
+              <div class="achievement-sweep" aria-hidden="true"></div>
+              <div class="achievement-particle-burst" aria-hidden="true"></div>
+              <div class="flex items-center justify-between relative z-10">
+                <span class="achievement-trophy-glow material-symbols-outlined text-warning text-headline-md" aria-hidden="true">trophy</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="achievement-status-tag font-mono text-mono-sm text-glow">UNLOCKED</span>
+                  <span class="font-mono text-mono-sm text-secondary">2ND PLACE</span>
+                </div>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface relative z-10">Robotics Competition</h3>
+              <p class="font-body text-body-sm text-on-surface-variant relative z-10">Secured second-place finish in hardware-software robotics challenge.</p>
+            </article>
+
+            <article class="achievement-card reveal-card bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm hover:border-secondary transition-colors duration-state-change">
+              <div class="achievement-sweep" aria-hidden="true"></div>
+              <div class="achievement-particle-burst" aria-hidden="true"></div>
+              <div class="flex items-center justify-between relative z-10">
+                <span class="achievement-trophy-glow material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">verified</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="achievement-status-tag font-mono text-mono-sm text-glow">UNLOCKED</span>
+                  <span class="font-mono text-mono-sm text-secondary">CERTIFICATE</span>
+                </div>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface relative z-10">Prompt War</h3>
+              <p class="font-body text-body-sm text-on-surface-variant relative z-10">Awarded participation certificate for structured AI prompt engineering.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside id="contact" data-bg-section="contact" class="reveal-card animated-border-card lg:col-span-5 bg-surface-container border border-outline-glow rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md card-glow-shadow">
+          <div>
+            <span class="font-mono text-mono-sm text-secondary uppercase">CONNECT</span>
+            <h2 data-decode-text class="font-headline text-headline-md text-on-surface mt-gutter-xs">Contact &amp; Links</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-sm text-pretty">
+              Open to student collaborations, open-source mentorship, and first-year engineering internships.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="https://github.com/shivammodi38" target="_blank" rel="noopener noreferrer" data-magnetic class="flex items-center justify-between bg-surface-container-high border border-outline rounded px-gutter-md py-gutter-sm hover:border-primary transition-colors duration-state-change">
+              <span class="font-label text-label-lg text-on-surface">GitHub Profile</span>
+              <span class="material-symbols-outlined text-secondary" aria-hidden="true">arrow_outward</span>
+            </a>
+            <a href="https://www.linkedin.com/in/shivam-modi-ab1b07423" target="_blank" rel="noopener noreferrer" data-magnetic class="flex items-center justify-between bg-surface-container-high border border-outline rounded px-gutter-md py-gutter-sm hover:border-primary transition-colors duration-state-change">
+              <span class="font-label text-label-lg text-on-surface">LinkedIn Profile</span>
+              <span class="material-symbols-outlined text-secondary" aria-hidden="true">arrow_outward</span>
+            </a>
+            <a href="#overview" data-magnetic class="flex items-center justify-between bg-primary text-on-primary border border-primary rounded px-gutter-md py-gutter-sm hover:bg-secondary hover:border-secondary transition-colors duration-state-change">
+              <span class="font-label text-label-lg">Access Resume</span>
+              <span class="material-symbols-outlined" aria-hidden="true">description</span>
+            </a>
+          </div>
+        </aside>
+      </section>
+
+    </main>
+
+    <footer class="footer-glow-top border-t border-outline bg-surface py-gutter-lg relative">
+      <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+            <span class="footer-status-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-success"></span>
+          </span>
+          <span class="font-body text-body-sm text-on-surface-variant">DEV ASCENSION // Shivam Modi</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-mono text-mono-sm text-glow">ONLINE // GITHUB PAGES READY</span>
+          <span class="hidden sm:inline font-mono text-mono-sm text-on-surface-variant">HTML + CSS + JS + GSAP + CHART.JS</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+
+  <script src="js/particles.js" defer></script>
+  <script src="js/github.js" defer></script>
+  <script src="js/avatar-reconstruct.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
