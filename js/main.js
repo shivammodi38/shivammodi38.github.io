@@ -994,6 +994,7 @@
     document.querySelectorAll('[data-project-trigger]').forEach((trigger) => {
       const key = trigger.getAttribute('data-project-trigger');
       const handleLaunch = () => {
+        if (trigger.dataset.stickerDragged === 'true') return;
         if (typeof window.launchProjectPortal === 'function') {
           window.launchProjectPortal(key, trigger);
         } else {
