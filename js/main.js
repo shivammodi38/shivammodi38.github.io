@@ -815,7 +815,20 @@
           card.style.setProperty('--spot-x', `${x}px`);
           card.style.setProperty('--spot-y', `${y}px`);
 
+          const inSticker = e.target.closest('.project-thumb-wrap.sticker-mounted');
+          const isPeeling = card.querySelector('.project-thumb-wrap.is-peeling');
+
           if (hasGSAP) {
+            if (inSticker || isPeeling) {
+              window.gsap.to(card, {
+                rotateX: 0,
+                rotateY: 0,
+                duration: 0.25,
+                ease: 'power2.out',
+                overwrite: 'auto'
+              });
+              return;
+            }
             const rotY = Math.max(-4, Math.min(4, nx * 8));
             const rotX = Math.max(-4, Math.min(4, -ny * 8));
             window.gsap.to(card, {

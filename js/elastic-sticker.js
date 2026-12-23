@@ -22,26 +22,123 @@
 
       if (type === 'peel') {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(190, now);
-        osc.frequency.exponentialRampToValueAtTime(320, now + 0.08);
-        gain.gain.setValueAtTime(0.015, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.09);
+        gain.gain.setValueAtTime(0.016, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.1);
+        osc.stop(now + 0.11);
       } else {
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(340, now);
-        osc.frequency.exponentialRampToValueAtTime(140, now + 0.14);
-        gain.gain.setValueAtTime(0.022, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+        osc.frequency.setValueAtTime(360, now);
+        osc.frequency.exponentialRampToValueAtTime(135, now + 0.16);
+        gain.gain.setValueAtTime(0.024, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.17);
+        osc.stop(now + 0.19);
       }
     } catch (_e) {}
+  }
+
+  function reflectPoint(px, py, x1, y1, x2, y2) {
+    const ux = x2 - x1;
+    const uy = y2 - y1;
+    const lenSq = ux * ux + uy * uy;
+    if (lenSq < 0.0001) return { x: px, y: py };
+    const vx = px - x1;
+    const vy = py - y1;
+    const dot = (vx * ux + vy * uy) / lenSq;
+    return {
+      x: x1 + 2 * dot * ux - vx,
+      y: y1 + 2 * dot * uy - vy
+    };
+  }
+
+  function buildPeelGeometry(corner, a, b, w, h) {
+    const clampedA = Math.max(0, Math.min(w * 0.9, a));
+    const clampedB = Math.max(0, Math.min(h * 0.9, b));
+
+    if (clampedA < 1 && clampedB < 1) {
+      return {
+        frontClip: 'none',
+        flapClip: 'polygon(0 0, 0 0, 0 0)',
+        flapOpacity: 0
+      };
+    }
+
+    let cx = w;
+    let cy = h;
+    let p1x = w - clampedA;
+    let p1y = h;
+    let p2x = w;
+    let p2y = h - clampedB;
+    let frontPoly = '';
+
+    if (corner === 'br') {
+      cx = w;
+      cy = h;
+      p1x = w - clampedA;
+      p1y = h;
+      p2x = w;
+      p2y = h - clampedB;
+      frontPoly = `polygon(0px 0px, ${w}px 0px, ${p2x}px ${p2y}px, ${p1x}px ${p1y}px, 0px ${h}px)`;
+    } else if (corner === 'bl') {
+      cx = 0;
+      cy = h;
+      p1x = clampedA;
+      p1y = h;
+      p2x = 0;
+      p2y = h - clampedB;
+      frontPoly = `polygon(0px 0px, ${w}px 0px, ${w}px ${h}px, ${p1x}px ${p1y}px, ${p2x}px ${p2y}px)`;
+    } else if (corner === 'tr') {
+      cx = w;
+      cy = 0;
+      p1x = w - clampedA;
+      p1y = 0;
+      p2x = w;
+      p2y = clampedB;
+      frontPoly = `polygon(0px 0px, ${p1x}px ${p1y}px, ${p2x}px ${p2y}px, ${w}px ${h}px, 0px ${h}px)`;
+    } else {
+      cx = 0;
+      cy = 0;
+      p1x = clampedA;
+      p1y = 0;
+      p2x = 0;
+      p2y = clampedB;
+      frontPoly = `polygon(${p1x}px ${p1y}px, ${w}px 0px, ${w}px ${h}px, 0px ${h}px, ${p2x}px ${p2y}px)`;
+    }
+
+    const ref = reflectPoint(cx, cy, p1x, p1y, p2x, p2y);
+    const flapPoly = `polygon(${p1x.toFixed(1)}px ${p1y.toFixed(1)}px, ${p2x.toFixed(1)}px ${p2y.toFixed(1)}px, ${ref.x.toFixed(1)}px ${ref.y.toFixed(1)}px)`;
+
+    return {
+      frontClip: frontPoly,
+      flapClip: flapPoly,
+      flapOpacity: Math.min(1, Math.max(clampedA, clampedB) / 14)
+    };
+  }
+
+  function pickClosestCorner(relX, relY, w, h) {
+    const corners = [
+      { id: 'tl', x: 0, y: 0 },
+      { id: 'tr', x: w, y: 0 },
+      { id: 'bl', x: 0, y: h },
+      { id: 'br', x: w, y: h }
+    ];
+    let best = corners[3];
+    let bestDist = Infinity;
+    for (let i = 0; i < corners.length; i++) {
+      const d = Math.hypot(relX - corners[i].x, relY - corners[i].y);
+      if (d < bestDist) {
+        bestDist = d;
+        best = corners[i];
+      }
+    }
+    return { id: best.id, dist: bestDist };
   }
 
   function initElasticStickers() {
@@ -53,63 +150,147 @@
       const badge = wrap.querySelector('.project-thumb-badge');
       if (!img) return;
 
-      const underShadow = document.createElement('div');
-      underShadow.className = 'sticker-under-shadow';
-      underShadow.setAttribute('aria-hidden', 'true');
+      wrap.classList.add('sticker-mounted');
+
+      const backing = document.createElement('div');
+      backing.className = 'sticker-backing';
+      backing.setAttribute('aria-hidden', 'true');
+
+      const liftShadow = document.createElement('div');
+      liftShadow.className = 'sticker-lift-shadow';
+      liftShadow.setAttribute('aria-hidden', 'true');
 
       const body = document.createElement('div');
       body.className = 'sticker-body';
 
-      const peelCorner = document.createElement('div');
-      peelCorner.className = 'sticker-peel-corner';
-      peelCorner.setAttribute('aria-hidden', 'true');
+      const front = document.createElement('div');
+      front.className = 'sticker-front';
 
-      wrap.insertBefore(underShadow, img);
+      const flap = document.createElement('div');
+      flap.className = 'sticker-flap';
+      flap.setAttribute('aria-hidden', 'true');
+
+      const flapImg = document.createElement('img');
+      flapImg.src = img.getAttribute('src') || '';
+      flapImg.alt = '';
+      flapImg.className = 'sticker-flap-img';
+      flapImg.draggable = false;
+
+      const flapGloss = document.createElement('div');
+      flapGloss.className = 'sticker-flap-gloss';
+
+      flap.appendChild(flapImg);
+      flap.appendChild(flapGloss);
+
+      wrap.insertBefore(backing, img);
+      wrap.insertBefore(liftShadow, img);
       wrap.insertBefore(body, img);
-      body.appendChild(img);
-      if (sheen) body.appendChild(sheen);
-      if (badge) body.appendChild(badge);
-      body.appendChild(peelCorner);
+
+      front.appendChild(img);
+      if (sheen) front.appendChild(sheen);
+      if (badge) front.appendChild(badge);
+      body.appendChild(front);
+      body.appendChild(flap);
+
+      img.draggable = false;
+
+      const state = {
+        a: 0,
+        b: 0,
+        tx: 0,
+        ty: 0,
+        skewX: 0,
+        skewY: 0,
+        rot: 0,
+        rx: 0,
+        ry: 0,
+        shadowOpacity: 0,
+        corner: 'br'
+      };
 
       let isDragging = false;
+      let hasPeeled = false;
       let startX = 0;
       let startY = 0;
-      let hasPeeled = false;
+      let dragCorner = 'br';
+      let activeTween = null;
 
-      wrap.addEventListener('pointerenter', () => {
-        if (isDragging) return;
-        gsap.to(body, {
-          rotateX: 2.5,
-          rotateY: -2.5,
-          duration: 0.28,
-          ease: 'power2.out',
-          overwrite: 'auto'
+      function applyRender() {
+        const w = wrap.clientWidth || 320;
+        const h = wrap.clientHeight || 192;
+        const geom = buildPeelGeometry(state.corner, state.a, state.b, w, h);
+
+        front.style.clipPath = geom.frontClip;
+        front.style.webkitClipPath = geom.frontClip;
+
+        flap.style.clipPath = geom.flapClip;
+        flap.style.webkitClipPath = geom.flapClip;
+        flap.style.opacity = String(geom.flapOpacity);
+
+        if (state.corner === 'br' || state.corner === 'tl') {
+          flapImg.style.transform = 'scale(-1, -1)';
+        } else {
+          flapImg.style.transform = 'scale(-1, 1)';
+        }
+
+        liftShadow.style.opacity = String(state.shadowOpacity);
+        liftShadow.style.transform = `translate3d(${(state.tx * 0.35).toFixed(1)}px, ${(state.ty * 0.35 + 6).toFixed(1)}px, 0)`;
+
+        gsap.set(body, {
+          x: state.tx,
+          y: state.ty,
+          skewX: state.skewX,
+          skewY: state.skewY,
+          rotation: state.rot,
+          rotateX: state.rx,
+          rotateY: state.ry,
+          transformPerspective: 900
         });
-      });
+      }
 
-      wrap.addEventListener('pointerleave', () => {
-        if (isDragging) return;
-        gsap.to(body, {
-          rotateX: 0,
-          rotateY: 0,
-          duration: 0.35,
-          ease: 'power2.out',
-          overwrite: 'auto'
+      function tweenTo(targets, duration, ease, onComplete) {
+        if (activeTween) activeTween.kill();
+        activeTween = gsap.to(state, {
+          ...targets,
+          duration,
+          ease,
+          onUpdate: applyRender,
+          onComplete
         });
-      });
-
-      wrap.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0) return;
-        isDragging = true;
-        hasPeeled = false;
-        wrap.dataset.stickerDragged = 'false';
-        startX = e.clientX;
-        startY = e.clientY;
-        wrap.setPointerCapture(e.pointerId);
-      });
+      }
 
       wrap.addEventListener('pointermove', (e) => {
-        if (!isDragging) return;
+        const rect = wrap.getBoundingClientRect();
+        const w = rect.width || 320;
+        const h = rect.height || 192;
+
+        if (!isDragging) {
+          const relX = e.clientX - rect.left;
+          const relY = e.clientY - rect.top;
+          const nearest = pickClosestCorner(relX, relY, w, h);
+          const proximity = Math.max(0, 1 - nearest.dist / 150);
+          const basePeel = 22 + proximity * 42;
+
+          state.corner = nearest.id;
+          tweenTo(
+            {
+              a: basePeel,
+              b: basePeel * 0.92,
+              tx: 0,
+              ty: -2 * proximity,
+              skewX: 0,
+              skewY: 0,
+              rot: 0,
+              rx: (nearest.id.startsWith('b') ? 1 : -1) * (1.8 + proximity * 2.5),
+              ry: (nearest.id.endsWith('r') ? -1 : 1) * (1.8 + proximity * 2.5),
+              shadowOpacity: 0.35 + proximity * 0.35
+            },
+            0.22,
+            'power2.out'
+          );
+          return;
+        }
+
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
         const dist = Math.hypot(dx, dy);
@@ -123,29 +304,68 @@
 
         if (!hasPeeled) return;
 
-        const clampedX = Math.max(-42, Math.min(42, dx * 0.45));
-        const clampedY = Math.max(-34, Math.min(34, dy * 0.45));
-        const skewX = Math.max(-6, Math.min(6, dx * 0.08));
-        const skewY = Math.max(-4, Math.min(4, dy * 0.06));
-        const rot = Math.max(-4.5, Math.min(4.5, dx * 0.05));
-        const scaleX = 1 + Math.min(0.04, Math.abs(dx) * 0.0005);
-        const scaleY = 1 - Math.min(0.03, Math.abs(dy) * 0.0004);
+        state.corner = dragCorner;
+        const sx = dragCorner.endsWith('r') ? -1 : 1;
+        const sy = dragCorner.startsWith('b') ? -1 : 1;
+        const inwardX = Math.max(0, dx * sx);
+        const inwardY = Math.max(0, dy * sy);
 
-        gsap.to(body, {
-          x: clampedX,
-          y: clampedY,
-          skewX,
-          skewY,
-          rotation: rot,
-          scaleX,
-          scaleY,
-          duration: 0.14,
-          ease: 'power2.out',
-          overwrite: 'auto'
-        });
+        const targetA = Math.min(w * 0.82, 46 + inwardX * 0.95 + dist * 0.42);
+        const targetB = Math.min(h * 0.82, 42 + inwardY * 0.95 + dist * 0.38);
 
-        const cornerSize = Math.min(42, 26 + dist * 0.16);
-        peelCorner.style.borderWidth = `0 0 ${cornerSize}px ${cornerSize}px`;
+        const clampedTx = Math.max(-52, Math.min(52, dx * 0.34));
+        const clampedTy = Math.max(-44, Math.min(44, dy * 0.34));
+
+        tweenTo(
+          {
+            a: targetA,
+            b: targetB,
+            tx: clampedTx,
+            ty: clampedTy,
+            skewX: Math.max(-8, Math.min(8, dx * 0.065)),
+            skewY: Math.max(-6, Math.min(6, dy * 0.055)),
+            rot: Math.max(-5, Math.min(5, dx * 0.04)),
+            rx: Math.max(-8, Math.min(8, -dy * 0.06)),
+            ry: Math.max(-8, Math.min(8, dx * 0.06)),
+            shadowOpacity: 0.92
+          },
+          0.12,
+          'power2.out'
+        );
+      });
+
+      wrap.addEventListener('pointerleave', () => {
+        if (isDragging) return;
+        tweenTo(
+          {
+            a: 0,
+            b: 0,
+            tx: 0,
+            ty: 0,
+            skewX: 0,
+            skewY: 0,
+            rot: 0,
+            rx: 0,
+            ry: 0,
+            shadowOpacity: 0
+          },
+          0.45,
+          'power3.out'
+        );
+      });
+
+      wrap.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        const rect = wrap.getBoundingClientRect();
+        const nearest = pickClosestCorner(e.clientX - rect.left, e.clientY - rect.top, rect.width, rect.height);
+        dragCorner = nearest.id;
+        state.corner = dragCorner;
+        isDragging = true;
+        hasPeeled = false;
+        wrap.dataset.stickerDragged = 'false';
+        startX = e.clientX;
+        startY = e.clientY;
+        wrap.setPointerCapture(e.pointerId);
       });
 
       const endDrag = (e) => {
@@ -158,27 +378,31 @@
         } catch (_err) {}
 
         wrap.classList.remove('is-peeling');
-        peelCorner.style.borderWidth = '';
 
         if (hasPeeled) {
           playStickerSound('snap');
-          gsap.to(body, {
-            x: 0,
-            y: 0,
-            skewX: 0,
-            skewY: 0,
-            rotation: 0,
-            scaleX: 1,
-            scaleY: 1,
-            rotateX: 0,
-            rotateY: 0,
-            duration: 0.72,
-            ease: 'elastic.out(1, 0.42)',
-            overwrite: 'auto'
-          });
+          tweenTo(
+            {
+              a: 0,
+              b: 0,
+              tx: 0,
+              ty: 0,
+              skewX: 0,
+              skewY: 0,
+              rot: 0,
+              rx: 0,
+              ry: 0,
+              shadowOpacity: 0
+            },
+            0.82,
+            'elastic.out(1.05, 0.38)',
+            () => {
+              wrap.dataset.stickerDragged = 'false';
+            }
+          );
           setTimeout(() => {
             wrap.dataset.stickerDragged = 'false';
-          }, 80);
+          }, 120);
         }
       };
 
@@ -187,5 +411,9 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', initElasticStickers);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initElasticStickers);
+  } else {
+    initElasticStickers();
+  }
 })();
