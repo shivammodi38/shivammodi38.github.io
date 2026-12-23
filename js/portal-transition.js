@@ -20,7 +20,7 @@
 
     if (prefersReducedMotion || !hasGSAP) {
       if (dest.live) {
-        window.location.href = dest.live;
+        window.open(dest.live, '_blank', 'noopener,noreferrer');
       } else if (typeof window.openProjectModalByKey === 'function') {
         window.openProjectModalByKey(key, triggerEl);
       }
@@ -30,6 +30,13 @@
     const card = triggerEl.closest('.project-card');
     const img = triggerEl.querySelector('img');
     if (!img) return;
+
+    const newTab = dest.live ? window.open('', '_blank') : null;
+    if (newTab) {
+      try {
+        newTab.opener = null;
+      } catch (_e) {}
+    }
 
     isPortalActive = true;
     const gsap = window.gsap;
@@ -139,20 +146,24 @@
 
     master.add(() => {
       if (dest.live) {
-        window.location.href = dest.live;
-      } else {
-        gsap.to([backdrop, cloneCard], {
-          opacity: 0,
-          duration: 0.25,
-          ease: 'power2.out',
-          onComplete: () => {
-            cleanup();
-            if (typeof window.openProjectModalByKey === 'function') {
-              window.openProjectModalByKey(key, triggerEl);
-            }
-          }
-        });
+        if (newTab && !newTab.closed) {
+          newTab.location.href = dest.live;
+        } else {
+          window.open(dest.live, '_blank', 'noopener,noreferrer');
+        }
       }
+
+      gsap.to([backdrop, cloneCard], {
+        opacity: 0,
+        duration: 0.3,
+        ease: 'power2.out',
+        onComplete: () => {
+          cleanup();
+          if (!dest.live && typeof window.openProjectModalByKey === 'function') {
+            window.openProjectModalByKey(key, triggerEl);
+          }
+        }
+      });
     }, 1.58);
   };
 })();
