@@ -289,26 +289,70 @@
     if (prefersReducedMotion || !hasGSAP) return;
 
     const gsap = window.gsap;
-    const maskInners = document.querySelectorAll('.hero-mask-inner');
+    const heroTitle = document.getElementById('hero-title');
+    const heroSubtitle = document.getElementById('hero-subtitle');
     const staggerItems = document.querySelectorAll('.hero-stagger');
     const scanLine = document.getElementById('hero-scan-line');
 
+    const charTargets = [];
+    if (heroTitle) {
+      heroTitle.querySelectorAll('.hero-mask-inner').forEach((wordEl) => {
+        const text = wordEl.textContent.trim();
+        wordEl.innerHTML = text
+          .split('')
+          .map((ch) => `<span class="text-char-mask"><span class="text-char-inner">${ch === ' ' ? '&nbsp;' : ch}</span></span>`)
+          .join('');
+        wordEl.querySelectorAll('.text-char-inner').forEach((el) => charTargets.push(el));
+      });
+    }
+
+    const wordTargets = [];
+    if (heroSubtitle) {
+      const subText = heroSubtitle.textContent.trim();
+      heroSubtitle.innerHTML = subText
+        .split(/\s+/)
+        .map((w) => `<span class="text-word-inner">${w}</span>`)
+        .join(' ');
+      heroSubtitle.querySelectorAll('.text-word-inner').forEach((el) => wordTargets.push(el));
+    }
+
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    tl.from(maskInners, {
-      yPercent: 110,
-      opacity: 0,
-      duration: 0.68,
-      stagger: 0.08
-    }).from(
+    if (charTargets.length > 0) {
+      tl.from(charTargets, {
+        yPercent: 112,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.032,
+        clearProps: 'transform,opacity'
+      });
+    }
+
+    if (wordTargets.length > 0) {
+      tl.from(
+        wordTargets,
+        {
+          y: 10,
+          opacity: 0,
+          duration: 0.42,
+          stagger: 0.045,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        },
+        '-=0.35'
+      );
+    }
+
+    tl.from(
       staggerItems,
       {
-        y: 16,
+        y: 12,
         opacity: 0,
-        duration: 0.5,
-        stagger: 0.07
+        duration: 0.48,
+        stagger: 0.07,
+        clearProps: 'transform,opacity'
       },
-      '-=0.4'
+      '-=0.32'
     );
 
     if (scanLine) {
@@ -498,10 +542,22 @@
       }
 
       if (title) {
+        const rawTitle = title.textContent.trim();
+        title.innerHTML = `<span class="text-mask-wrap"><span class="text-mask-inner">${rawTitle}</span></span>`;
+        const maskInner = title.querySelector('.text-mask-inner');
         tl.from(
-          title,
-          { y: 10, opacity: 0, duration: 0.38, ease: 'power2.out', clearProps: 'transform,opacity' },
-          '-=0.4'
+          maskInner,
+          { yPercent: 108, opacity: 0, duration: 0.5, ease: 'power3.out', clearProps: 'transform,opacity' },
+          '-=0.42'
+        );
+      }
+
+      const desc = card.querySelector('p');
+      if (desc) {
+        tl.from(
+          desc,
+          { y: 8, opacity: 0, duration: 0.42, ease: 'power2.out', clearProps: 'transform,opacity' },
+          '-=0.28'
         );
       }
 
@@ -1188,6 +1244,36 @@
     });
   }
 
+  function initMissionTypewriter() {
+    const el = document.getElementById('mission-typewriter');
+    if (!el || prefersReducedMotion || !hasGSAP || !hasScrollTrigger) return;
+
+    const targetText = el.textContent.trim();
+    el.style.minHeight = `${el.getBoundingClientRect().height || 28}px`;
+
+    window.ScrollTrigger.create({
+      trigger: el,
+      start: 'top 90%',
+      once: true,
+      onEnter: () => {
+        const obj = { count: 0 };
+        window.gsap.to(obj, {
+          count: targetText.length,
+          duration: 0.85,
+          ease: 'none',
+          onUpdate: () => {
+            const len = Math.floor(obj.count);
+            el.innerHTML = `${targetText.slice(0, len)}<span class="typewriter-cursor" aria-hidden="true"></span>`;
+          },
+          onComplete: () => {
+            el.textContent = targetText;
+            el.style.minHeight = '';
+          }
+        });
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initDeveloperJourney();
     initEditableSkills();
@@ -1195,6 +1281,7 @@
     initMagneticButtons();
     initSurfaceHovers();
     initTextDecoding();
+    initMissionTypewriter();
     initScrollReveals();
     initSkillTree();
     initProjectCards();
