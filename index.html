@@ -282,6 +282,29 @@
             </div>
           </div>
         </div>
+        <div id="gh-repo-drawer" class="repo-drawer bg-surface-container border border-outline rounded-lg px-gutter-md md:px-gutter-lg" hidden>
+          <div class="py-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+              <span class="font-mono text-mono-sm text-secondary uppercase">PUBLIC REPOSITORY INSPECTOR</span>
+              <span id="gh-repo-drawer-count" class="font-mono text-mono-sm text-on-surface-variant">LOADING REPOS...</span>
+            </div>
+            <div id="gh-repo-pills" class="flex flex-wrap gap-gutter-xs"></div>
+            <div id="gh-repo-detail" class="bg-surface-container-high border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 id="gh-repo-name" class="font-title text-title-md text-on-surface">Select a repository</h3>
+                <span id="gh-repo-lang" class="font-mono text-mono-sm text-glow">--</span>
+              </div>
+              <p id="gh-repo-desc" class="font-body text-body-sm text-on-surface-variant">Choose any repository above to inspect live metadata.</p>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span id="gh-repo-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Stars: 0 · Forks: 0</span>
+                <a id="gh-repo-link" href="https://github.com/shivammodi38" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:text-glow transition-colors">
+                  <span>Open on GitHub</span>
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section aria-label="Player Profile and Current Focus" data-bg-section="overview" class="section-group grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
@@ -341,6 +364,29 @@
             <span class="font-mono text-mono-sm bg-primary-container text-on-primary-container border border-outline-glow rounded-full px-gutter-sm py-gutter-xs">Active Focus</span>
           </div>
         </article>
+        <div id="gh-repo-drawer" class="repo-drawer bg-surface-container border border-outline rounded-lg px-gutter-md md:px-gutter-lg" hidden>
+          <div class="py-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+              <span class="font-mono text-mono-sm text-secondary uppercase">PUBLIC REPOSITORY INSPECTOR</span>
+              <span id="gh-repo-drawer-count" class="font-mono text-mono-sm text-on-surface-variant">LOADING REPOS...</span>
+            </div>
+            <div id="gh-repo-pills" class="flex flex-wrap gap-gutter-xs"></div>
+            <div id="gh-repo-detail" class="bg-surface-container-high border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 id="gh-repo-name" class="font-title text-title-md text-on-surface">Select a repository</h3>
+                <span id="gh-repo-lang" class="font-mono text-mono-sm text-glow">--</span>
+              </div>
+              <p id="gh-repo-desc" class="font-body text-body-sm text-on-surface-variant">Choose any repository above to inspect live metadata.</p>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span id="gh-repo-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Stars: 0 · Forks: 0</span>
+                <a id="gh-repo-link" href="https://github.com/shivammodi38" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:text-glow transition-colors">
+                  <span>Open on GitHub</span>
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="skills" data-bg-section="skills" class="section-group flex flex-col gap-gutter-lg">
@@ -440,10 +486,13 @@
                 </select>
               </div>
               <p class="font-body text-body-sm text-on-surface-variant">Core scripting, problem solving, and AI/ML library exploration.</p>
-              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
-                <div id="bar-python" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="60">
-                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                  <div id="bar-python" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="60">
+                    <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                  </div>
                 </div>
+                <span class="skill-pct-counter font-mono text-mono-sm text-glow tabular-nums shrink-0" data-bar-id="bar-python" data-target="60">0%</span>
               </div>
             </article>
 
@@ -457,10 +506,13 @@
                 </select>
               </div>
               <p class="font-body text-body-sm text-on-surface-variant">DOM interactions, async fetch patterns, and UI state logic.</p>
-              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
-                <div id="bar-js" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="55">
-                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                  <div id="bar-js" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="55">
+                    <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                  </div>
                 </div>
+                <span class="skill-pct-counter font-mono text-mono-sm text-glow tabular-nums shrink-0" data-bar-id="bar-js" data-target="55">0%</span>
               </div>
             </article>
 
@@ -474,10 +526,13 @@
                 </select>
               </div>
               <p class="font-body text-body-sm text-on-surface-variant">Semantic document structure and accessible landmarks.</p>
-              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
-                <div id="bar-html" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="70">
-                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                  <div id="bar-html" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="70">
+                    <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                  </div>
                 </div>
+                <span class="skill-pct-counter font-mono text-mono-sm text-glow tabular-nums shrink-0" data-bar-id="bar-html" data-target="70">0%</span>
               </div>
             </article>
 
@@ -491,10 +546,13 @@
                 </select>
               </div>
               <p class="font-body text-body-sm text-on-surface-variant">Responsive CSS Grid, Flexbox, and dark-mode design tokens.</p>
-              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
-                <div id="bar-css" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="65">
-                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                  <div id="bar-css" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="65">
+                    <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                  </div>
                 </div>
+                <span class="skill-pct-counter font-mono text-mono-sm text-glow tabular-nums shrink-0" data-bar-id="bar-css" data-target="65">0%</span>
               </div>
             </article>
 
@@ -508,10 +566,13 @@
                 </select>
               </div>
               <p class="font-body text-body-sm text-on-surface-variant">Branching, commits, pull requests, and GitHub Pages deployment.</p>
-              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
-                <div id="bar-git" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="60">
-                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                  <div id="bar-git" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="60">
+                    <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                  </div>
                 </div>
+                <span class="skill-pct-counter font-mono text-mono-sm text-glow tabular-nums shrink-0" data-bar-id="bar-git" data-target="60">0%</span>
               </div>
             </article>
 
@@ -525,12 +586,38 @@
                 </select>
               </div>
               <p class="font-body text-body-sm text-on-surface-variant">Structured programming, memory fundamentals, and DSA practice.</p>
-              <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
-                <div id="bar-cpp" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="35">
-                  <span class="xp-bar-shimmer" aria-hidden="true"></span>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+                  <div id="bar-cpp" class="xp-bar-fill skill-bar h-full rounded-full" style="width: 0%;" data-target="35">
+                    <span class="xp-bar-shimmer" aria-hidden="true"></span>
+                  </div>
                 </div>
+                <span class="skill-pct-counter font-mono text-mono-sm text-glow tabular-nums shrink-0" data-bar-id="bar-cpp" data-target="35">0%</span>
               </div>
             </article>
+          </div>
+        </div>
+        <div id="gh-repo-drawer" class="repo-drawer bg-surface-container border border-outline rounded-lg px-gutter-md md:px-gutter-lg" hidden>
+          <div class="py-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+              <span class="font-mono text-mono-sm text-secondary uppercase">PUBLIC REPOSITORY INSPECTOR</span>
+              <span id="gh-repo-drawer-count" class="font-mono text-mono-sm text-on-surface-variant">LOADING REPOS...</span>
+            </div>
+            <div id="gh-repo-pills" class="flex flex-wrap gap-gutter-xs"></div>
+            <div id="gh-repo-detail" class="bg-surface-container-high border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 id="gh-repo-name" class="font-title text-title-md text-on-surface">Select a repository</h3>
+                <span id="gh-repo-lang" class="font-mono text-mono-sm text-glow">--</span>
+              </div>
+              <p id="gh-repo-desc" class="font-body text-body-sm text-on-surface-variant">Choose any repository above to inspect live metadata.</p>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span id="gh-repo-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Stars: 0 · Forks: 0</span>
+                <a id="gh-repo-link" href="https://github.com/shivammodi38" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:text-glow transition-colors">
+                  <span>Open on GitHub</span>
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -732,6 +819,29 @@
             </footer>
           </article>
         </div>
+        <div id="gh-repo-drawer" class="repo-drawer bg-surface-container border border-outline rounded-lg px-gutter-md md:px-gutter-lg" hidden>
+          <div class="py-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+              <span class="font-mono text-mono-sm text-secondary uppercase">PUBLIC REPOSITORY INSPECTOR</span>
+              <span id="gh-repo-drawer-count" class="font-mono text-mono-sm text-on-surface-variant">LOADING REPOS...</span>
+            </div>
+            <div id="gh-repo-pills" class="flex flex-wrap gap-gutter-xs"></div>
+            <div id="gh-repo-detail" class="bg-surface-container-high border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 id="gh-repo-name" class="font-title text-title-md text-on-surface">Select a repository</h3>
+                <span id="gh-repo-lang" class="font-mono text-mono-sm text-glow">--</span>
+              </div>
+              <p id="gh-repo-desc" class="font-body text-body-sm text-on-surface-variant">Choose any repository above to inspect live metadata.</p>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span id="gh-repo-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Stars: 0 · Forks: 0</span>
+                <a id="gh-repo-link" href="https://github.com/shivammodi38" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:text-glow transition-colors">
+                  <span>Open on GitHub</span>
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="github" data-bg-section="github" class="section-group flex flex-col gap-gutter-lg">
@@ -748,12 +858,12 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
           <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-gutter-md">
-            <article class="reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex items-center justify-between">
+            <article id="gh-repos-card" class="reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex items-center justify-between hover:border-primary transition-colors duration-state-change">
               <div>
                 <span class="font-label text-label-sm text-on-surface-variant uppercase">Repositories</span>
                 <p id="gh-repos-count" class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">--</p>
               </div>
-              <span class="font-mono text-mono-sm text-on-surface-variant">PUBLIC</span>
+              <button id="gh-repo-toggle" type="button" aria-expanded="false" aria-controls="gh-repo-drawer" class="font-mono text-mono-sm text-secondary hover:text-glow border border-outline hover:border-outline-glow rounded px-gutter-sm py-gutter-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">INSPECT</button>
             </article>
             <article class="reveal-card bg-surface-container border border-outline rounded-lg p-gutter-md flex items-center justify-between">
               <div>
@@ -802,6 +912,29 @@
                   <canvas id="gh-activity-chart" aria-label="GitHub public activity trends chart"></canvas>
                 </div>
               </article>
+            </div>
+          </div>
+        </div>
+        <div id="gh-repo-drawer" class="repo-drawer bg-surface-container border border-outline rounded-lg px-gutter-md md:px-gutter-lg" hidden>
+          <div class="py-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+              <span class="font-mono text-mono-sm text-secondary uppercase">PUBLIC REPOSITORY INSPECTOR</span>
+              <span id="gh-repo-drawer-count" class="font-mono text-mono-sm text-on-surface-variant">LOADING REPOS...</span>
+            </div>
+            <div id="gh-repo-pills" class="flex flex-wrap gap-gutter-xs"></div>
+            <div id="gh-repo-detail" class="bg-surface-container-high border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 id="gh-repo-name" class="font-title text-title-md text-on-surface">Select a repository</h3>
+                <span id="gh-repo-lang" class="font-mono text-mono-sm text-glow">--</span>
+              </div>
+              <p id="gh-repo-desc" class="font-body text-body-sm text-on-surface-variant">Choose any repository above to inspect live metadata.</p>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span id="gh-repo-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Stars: 0 · Forks: 0</span>
+                <a id="gh-repo-link" href="https://github.com/shivammodi38" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:text-glow transition-colors">
+                  <span>Open on GitHub</span>
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -869,6 +1002,29 @@
             </a>
           </div>
         </aside>
+        <div id="gh-repo-drawer" class="repo-drawer bg-surface-container border border-outline rounded-lg px-gutter-md md:px-gutter-lg" hidden>
+          <div class="py-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+              <span class="font-mono text-mono-sm text-secondary uppercase">PUBLIC REPOSITORY INSPECTOR</span>
+              <span id="gh-repo-drawer-count" class="font-mono text-mono-sm text-on-surface-variant">LOADING REPOS...</span>
+            </div>
+            <div id="gh-repo-pills" class="flex flex-wrap gap-gutter-xs"></div>
+            <div id="gh-repo-detail" class="bg-surface-container-high border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 id="gh-repo-name" class="font-title text-title-md text-on-surface">Select a repository</h3>
+                <span id="gh-repo-lang" class="font-mono text-mono-sm text-glow">--</span>
+              </div>
+              <p id="gh-repo-desc" class="font-body text-body-sm text-on-surface-variant">Choose any repository above to inspect live metadata.</p>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span id="gh-repo-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Stars: 0 · Forks: 0</span>
+                <a id="gh-repo-link" href="https://github.com/shivammodi38" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:text-glow transition-colors">
+                  <span>Open on GitHub</span>
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
     </main>

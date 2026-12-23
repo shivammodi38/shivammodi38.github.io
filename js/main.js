@@ -406,6 +406,9 @@
       document.querySelectorAll('.skill-bar').forEach((bar) => {
         bar.style.width = `${bar.getAttribute('data-target') || 50}%`;
       });
+      document.querySelectorAll('.skill-pct-counter').forEach((c) => {
+        c.textContent = `${c.getAttribute('data-target') || 50}%`;
+      });
       return;
     }
 
@@ -512,17 +515,40 @@
     });
 
     document.querySelectorAll('.skill-bar').forEach((bar) => {
-      const target = bar.getAttribute('data-target') || '50';
+      const target = parseInt(bar.getAttribute('data-target') || '50', 10);
+      const counter = document.querySelector(`.skill-pct-counter[data-bar-id="${bar.id}"]`);
+      const obj = { val: 0 };
+
       gsap.to(bar, {
         width: `${target}%`,
-        duration: 0.9,
-        ease: 'power2.out',
+        duration: 0.95,
+        ease: 'power3.out',
         scrollTrigger: {
           trigger: bar,
           start: 'top 92%',
-          once: true
+          once: true,
+          onEnter: () => {
+            bar.classList.add('is-surging');
+            setTimeout(() => bar.classList.remove('is-surging'), 800);
+          }
         }
       });
+
+      if (counter) {
+        gsap.to(obj, {
+          val: target,
+          duration: 0.95,
+          ease: 'power3.out',
+          onUpdate: () => {
+            counter.textContent = `${Math.round(obj.val)}%`;
+          },
+          scrollTrigger: {
+            trigger: bar,
+            start: 'top 92%',
+            once: true
+          }
+        });
+      }
     });
   }
 
@@ -656,20 +682,51 @@
       const bar = document.getElementById(barId);
       const saved = key ? localStorage.getItem(`dev_ascension_skill_${key}`) : null;
 
+      const counter = barId ? document.querySelector(`.skill-pct-counter[data-bar-id="${barId}"]`) : null;
+      const card = sel.closest('.skill-card');
+
       if (saved && Array.from(sel.options).some((o) => o.value === saved)) {
         sel.value = saved;
         if (bar) bar.setAttribute('data-target', saved);
+        if (counter) counter.setAttribute('data-target', saved);
       }
 
       sel.addEventListener('change', () => {
-        const val = sel.value;
-        if (key) localStorage.setItem(`dev_ascension_skill_${key}`, val);
+        const val = parseInt(sel.value, 10);
+        if (key) localStorage.setItem(`dev_ascension_skill_${key}`, String(val));
         if (bar) {
-          bar.setAttribute('data-target', val);
+          bar.setAttribute('data-target', String(val));
           if (hasGSAP && !prefersReducedMotion) {
-            window.gsap.to(bar, { width: `${val}%`, duration: 0.45, ease: 'power2.out' });
+            bar.classList.add('is-surging');
+            if (card) card.classList.add('is-level-surge');
+            window.gsap.to(bar, {
+              width: `${val}%`,
+              duration: 0.55,
+              ease: 'power3.out',
+              onComplete: () => {
+                bar.classList.remove('is-surging');
+                if (card) card.classList.remove('is-level-surge');
+              }
+            });
           } else {
             bar.style.width = `${val}%`;
+          }
+        }
+        if (counter) {
+          counter.setAttribute('data-target', String(val));
+          const startVal = parseInt(counter.textContent, 10) || 0;
+          if (hasGSAP && !prefersReducedMotion) {
+            const obj = { v: startVal };
+            window.gsap.to(obj, {
+              v: val,
+              duration: 0.55,
+              ease: 'power3.out',
+              onUpdate: () => {
+                counter.textContent = `${Math.round(obj.v)}%`;
+              }
+            });
+          } else {
+            counter.textContent = `${val}%`;
           }
         }
       });

@@ -19,6 +19,16 @@
   const trendStatus = document.getElementById('gh-trend-status');
   const langCanvas = document.getElementById('gh-lang-chart');
   const activityCanvas = document.getElementById('gh-activity-chart');
+  const repoToggleBtn = document.getElementById('gh-repo-toggle');
+  const repoDrawer = document.getElementById('gh-repo-drawer');
+  const repoDrawerCount = document.getElementById('gh-repo-drawer-count');
+  const repoPills = document.getElementById('gh-repo-pills');
+  const repoNameEl = document.getElementById('gh-repo-name');
+  const repoLangEl = document.getElementById('gh-repo-lang');
+  const repoDescEl = document.getElementById('gh-repo-desc');
+  const repoMetaEl = document.getElementById('gh-repo-meta');
+  const repoLinkEl = document.getElementById('gh-repo-link');
+  const repoDetailEl = document.getElementById('gh-repo-detail');
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -393,6 +403,61 @@
     }
   }
 
+  function selectRepo(repo, activeBtn) {
+    if (!repo) return;
+    if (repoPills) {
+      repoPills.querySelectorAll('.repo-pill').forEach((btn) => btn.classList.remove('is-active'));
+    }
+    if (activeBtn) activeBtn.classList.add('is-active');
+
+    if (repoNameEl) repoNameEl.textContent = repo.name || 'Repository';
+    if (repoLangEl) repoLangEl.textContent = repo.language || 'Markdown / Config';
+    if (repoDescEl) repoDescEl.textContent = repo.description || 'No description provided on GitHub.';
+    if (repoMetaEl) {
+      const updated = repo.updated_at ? new Date(repo.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+      repoMetaEl.textContent = `Stars: ${repo.stargazers_count || 0} · Forks: ${repo.forks_count || 0}${updated ? ` · Updated ${updated}` : ''}`;
+    }
+    if (repoLinkEl && repo.html_url) repoLinkEl.href = repo.html_url;
+
+    if (!prefersReducedMotion && typeof window.gsap !== 'undefined' && repoDetailEl) {
+      window.gsap.fromTo(repoDetailEl, { opacity: 0.4, y: 6 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' });
+    }
+  }
+
+  function populateRepoInspector(repos) {
+    if (!repoPills || !Array.isArray(repos)) return;
+    repoPills.innerHTML = '';
+    if (repoDrawerCount) repoDrawerCount.textContent = `${repos.length} PUBLIC REPOSITORIES`;
+
+    repos.forEach((repo, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'repo-pill font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs hover:border-primary hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary';
+      btn.textContent = repo.name;
+      btn.addEventListener('click', () => selectRepo(repo, btn));
+      repoPills.appendChild(btn);
+      if (idx === 0) selectRepo(repo, btn);
+    });
+  }
+
+  if (repoToggleBtn && repoDrawer) {
+    repoToggleBtn.addEventListener('click', () => {
+      const willOpen = repoDrawer.hidden;
+      if (willOpen) {
+        repoDrawer.hidden = false;
+        repoToggleBtn.setAttribute('aria-expanded', 'true');
+        repoToggleBtn.textContent = 'CLOSE';
+        if (!prefersReducedMotion && typeof window.gsap !== 'undefined') {
+          window.gsap.fromTo(repoDrawer, { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+        }
+      } else {
+        repoDrawer.hidden = true;
+        repoToggleBtn.setAttribute('aria-expanded', 'false');
+        repoToggleBtn.textContent = 'INSPECT';
+      }
+    });
+  }
+
   function matchProjectRepoLinks(repos) {
     if (!Array.isArray(repos)) return;
     const cards = document.querySelectorAll('[data-repo-match]');
@@ -469,6 +534,7 @@
 
       pulseSyncIndicator();
       matchProjectRepoLinks(repos);
+      populateRepoInspector(repos);
 
       if (isRefresh && hasAnimatedCharts) {
         animateCounter(reposEl, githubDataCache.user.public_repos ?? 0);

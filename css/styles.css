@@ -794,3 +794,22 @@ body {
     animation: none !important;
   }
 }
+
+.xp-bar-fill.is-surging {
+  box-shadow: 0 0 14px rgba(0, 194, 199, 0.75), 0 0 6px rgba(255, 170, 51, 0.45);
+}
+
+.skill-card.is-level-surge {
+  border-color: var(--accent-amber);
+  box-shadow: 0 0 18px -4px rgba(255, 170, 51, 0.35);
+}
+
+.repo-pill {
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.repo-pill.is-active {
+  border-color: var(--accent-glow);
+  background: rgba(10, 46, 51, 0.9);
+  color: var(--text-primary);
+}
