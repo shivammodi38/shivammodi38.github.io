@@ -325,8 +325,24 @@
       ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
     }
 
-    requestAnimationFrame(render);
+    window.triggerEnergyOrbImpact = function triggerEnergyOrbImpact(x, y) {
+    const px = typeof x === 'number' ? x : state.tx;
+    const py = typeof y === 'number' ? y : state.ty;
+    state.hoverMix = 1;
+    playDischargeSound(0.65);
+    spawnPulse(px, py, 0.7);
+  };
+
+  requestAnimationFrame(render);
   }
+
+  window.triggerEnergyOrbImpact = function triggerEnergyOrbImpact(x, y) {
+    const px = typeof x === 'number' ? x : state.tx;
+    const py = typeof y === 'number' ? y : state.ty;
+    state.hoverMix = 1;
+    playDischargeSound(0.65);
+    spawnPulse(px, py, 0.7);
+  };
 
   requestAnimationFrame(render);
 })();

@@ -875,7 +875,7 @@
       caresphere: {
         quest: 'QUEST 01',
         title: 'CareSphere',
-        image: 'images/image_1.png',
+        image: 'images/caresphere.png',
         alt: 'CareSphere healthcare triage dashboard preview',
         desc: 'Patient-centric healthcare companion and triage dashboard focused on accessible symptom intake and clear appointment tracking.',
         highlights: [
@@ -890,7 +890,7 @@
       fasalbudget: {
         quest: 'QUEST 02',
         title: 'FasalBudget',
-        image: 'images/image_2.png',
+        image: 'images/fasalbudget.png',
         alt: 'FasalBudget agricultural planning preview',
         desc: 'Agricultural production planning and farm expense budgeting tool helping Bihar farmers track input costs and projected seasonal margins.',
         highlights: [
@@ -905,7 +905,7 @@
       techquest: {
         quest: 'QUEST 03',
         title: 'TechQuest 2027',
-        image: 'images/image_3.png',
+        image: 'images/techquest.png',
         alt: 'TechQuest 2027 college festival portal preview',
         desc: 'Responsive college festival website featuring event details, technical tracks, schedules, student registration, and downloadable brochures.',
         highlights: [
@@ -1004,13 +1004,22 @@
       }
     }
 
+    window.openProjectModalByKey = openProjectModal;
+
     document.querySelectorAll('[data-project-trigger]').forEach((trigger) => {
       const key = trigger.getAttribute('data-project-trigger');
-      trigger.addEventListener('click', () => openProjectModal(key, trigger));
+      const handleLaunch = () => {
+        if (typeof window.launchProjectPortal === 'function') {
+          window.launchProjectPortal(key, trigger);
+        } else {
+          openProjectModal(key, trigger);
+        }
+      };
+      trigger.addEventListener('click', handleLaunch);
       trigger.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openProjectModal(key, trigger);
+          handleLaunch();
         }
       });
     });

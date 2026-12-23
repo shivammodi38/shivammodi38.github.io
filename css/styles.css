@@ -1027,3 +1027,54 @@ body.has-energy-cursor [role="button"] {
     cursor: auto !important;
   }
 }
+
+.project-card.is-portal-active {
+  border-color: var(--accent-glow) !important;
+  box-shadow: 0 0 0 1px rgba(0, 194, 199, 0.5), 0 0 28px rgba(0, 194, 199, 0.28), 0 0 14px rgba(255, 170, 51, 0.22) !important;
+}
+
+.portal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 139, 149, 0.14), rgba(9, 15, 16, 0.92) 70%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: all;
+}
+
+.portal-clone-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  perspective: 1200px;
+  pointer-events: none;
+}
+
+.portal-clone-card {
+  position: fixed;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1.5px solid rgba(0, 194, 199, 0.75);
+  box-shadow: 0 20px 55px -12px rgba(0, 194, 199, 0.35), 0 0 18px rgba(255, 170, 51, 0.2);
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+}
+
+.portal-clone-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.portal-energy-trail {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(0, 194, 199, 0.18), transparent 45%, rgba(255, 170, 51, 0.14));
+  opacity: 0;
+  pointer-events: none;
+}
