@@ -53,11 +53,11 @@
 
 ---
 
-### `// PROJECT QUESTS (4 FEATURED BUILDS)`
+### `// PROJECT QUESTS (3 FEATURED BUILDS)`
 
 <div align="center">
 
-<img src="./assets/projects-showcase.svg" width="100%" alt="4 Featured Project Quests" />
+<img src="./assets/projects-showcase.svg" width="100%" alt="3 Featured Project Quests" />
 
 </div>
 
@@ -79,19 +79,12 @@
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
+    <td colspan="2" valign="top">
       <img src="./images/techquest.png" width="100%" alt="TechQuest 2027 preview" />
       <h4>TechQuest 2027 <code>QUEST 03</code></h4>
       <p>Event and competition hub built to organize technical tracks, team registrations, and schedule updates for student participants.</p>
       <p><code>HTML</code> · <code>CSS</code> · <code>JavaScript</code></p>
       <p><a href="https://github.com/shivammodi38/collage_web_site">GitHub</a> · <code>Repo Only</code></p>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./images/lastbell.png" width="100%" alt="The Last Bell preview" />
-      <h4>The Last Bell <code>QUEST 04</code></h4>
-      <p>Interactive narrative web experience blending atmospheric visual storytelling with branching state-driven choices.</p>
-      <p><code>JavaScript</code> · <code>HTML/CSS</code></p>
-      <p><a href="https://github.com/shivammodi38">GitHub</a> · <code>Repo Only</code></p>
     </td>
   </tr>
 </table>

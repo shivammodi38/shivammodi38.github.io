@@ -916,21 +916,6 @@
         stack: ['HTML', 'CSS', 'JavaScript'],
         github: 'https://github.com/shivammodi38/collage_web_site',
         demo: ''
-      },
-      lastbell: {
-        quest: 'QUEST 04',
-        title: 'The Last Bell',
-        image: 'images/lastbell.png',
-        alt: 'The Last Bell repository preview',
-        desc: 'Interactive narrative web experience blending atmospheric visual storytelling with branching state-driven choices.',
-        highlights: [
-          'State-machine narrative engine tracking player decisions across scenes',
-          'Atmospheric lighting cues and smooth scene-to-scene transitions',
-          'Zero-dependency vanilla JavaScript architecture'
-        ],
-        stack: ['JavaScript', 'HTML/CSS'],
-        github: 'https://github.com/shivammodi38',
-        demo: ''
       }
     };
 

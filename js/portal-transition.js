@@ -4,8 +4,7 @@
   const PROJECT_DESTINATIONS = {
     caresphere: { title: 'CareSphere', live: 'https://shivammodi38.github.io/CareSphere/' },
     fasalbudget: { title: 'FasalBudget', live: 'https://shivammodi38.github.io/fasalbudget/' },
-    techquest: { title: 'TechQuest 2027', live: 'https://github.com/shivammodi38/collage_web_site' },
-    lastbell: { title: 'The Last Bell', live: 'https://github.com/shivammodi38?tab=repositories' }
+    techquest: { title: 'TechQuest 2027', live: 'https://github.com/shivammodi38/collage_web_site' }
   };
 
   let isPortalActive = false;
