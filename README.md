@@ -111,7 +111,7 @@
 
 <br/><br/>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=shivammodi38&bg_color=0D191B&color=9CAEB0&line=00C2C7&point=FFAA33&area=true&area_color=008B95&hide_border=false&custom_title=Contribution%20Telemetry" alt="Contribution Activity Graph" width="100%" />
+<img src="./assets/telemetry-hud.svg" width="100%" alt="Contribution Telemetry and Activity Matrix" />
 
 </div>
 
@@ -140,4 +140,4 @@
   </tr>
 </table>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D191B,50:008B95,100:090F10&height=100&section=footer" width="100%" alt="Footer Wave" />
+<img src="./assets/footer-wave.svg" width="100%" alt="DEV ASCENSION Footer" />
