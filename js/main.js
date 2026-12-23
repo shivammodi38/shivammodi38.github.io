@@ -1281,12 +1281,45 @@
     initProjectCards();
     initAchievements();
 
-    const heroCopyArea = document.getElementById('hero-copy-area');
-    if (heroCopyArea && isTouchDevice) {
-      heroCopyArea.addEventListener('click', (e) => {
-        if (e.target && e.target.closest && e.target.closest('a, button')) return;
-        heroCopyArea.classList.toggle('is-desc-revealed');
-      });
+    const heroDesc = document.getElementById('hero-description');
+    if (heroDesc) {
+      if (isTouchDevice) {
+        heroDesc.addEventListener('click', () => {
+          heroDesc.classList.toggle('is-revealed');
+        });
+      } else if (!prefersReducedMotion && hasGSAP) {
+        const spot = { x: 0, y: 0, r: 0 };
+        const updateMask = () => {
+          heroDesc.style.setProperty('--desc-x', `${spot.x}px`);
+          heroDesc.style.setProperty('--desc-y', `${spot.y}px`);
+          heroDesc.style.setProperty('--desc-radius', `${spot.r}px`);
+        };
+
+        heroDesc.addEventListener('pointermove', (e) => {
+          const rect = heroDesc.getBoundingClientRect();
+          const tx = e.clientX - rect.left;
+          const ty = e.clientY - rect.top;
+          window.gsap.to(spot, {
+            x: tx,
+            y: ty,
+            r: 135,
+            duration: 0.25,
+            ease: 'power2.out',
+            overwrite: 'auto',
+            onUpdate: updateMask
+          });
+        }, { passive: true });
+
+        heroDesc.addEventListener('pointerleave', () => {
+          window.gsap.to(spot, {
+            r: 0,
+            duration: 0.32,
+            ease: 'power2.out',
+            overwrite: 'auto',
+            onUpdate: updateMask
+          });
+        });
+      }
     }
 
     initBootSequence(() => {
