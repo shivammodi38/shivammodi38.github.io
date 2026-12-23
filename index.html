@@ -550,8 +550,10 @@
           <article class="project-card animated-border-card reveal-card bg-surface-container border border-outline rounded-lg overflow-hidden flex flex-col justify-between card-glow-shadow" data-tilt-card data-repo-match="caresphere">
             <div class="card-spotlight" aria-hidden="true"></div>
             <div class="relative z-10">
-              <div class="project-thumb-wrap border-b border-outline">
+              <div class="project-thumb-wrap border-b border-outline" role="button" tabindex="0" aria-label="Inspect CareSphere project details" data-project-trigger="caresphere">
                 <img src="images/image_1.png" alt="CareSphere dark healthcare interface preview" loading="lazy" class="project-thumb w-full h-44 sm:h-48 object-cover">
+                <div class="project-thumb-sheen" aria-hidden="true"></div>
+                <span class="project-thumb-badge font-mono text-mono-sm" aria-hidden="true">INSPECT QUEST</span>
               </div>
               <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
                 <header class="flex items-center justify-between gap-gutter-sm">
@@ -596,8 +598,10 @@
           <article class="project-card animated-border-card reveal-card bg-surface-container border border-outline rounded-lg overflow-hidden flex flex-col justify-between card-glow-shadow" data-tilt-card data-repo-match="fasalbudget">
             <div class="card-spotlight" aria-hidden="true"></div>
             <div class="relative z-10">
-              <div class="project-thumb-wrap border-b border-outline">
+              <div class="project-thumb-wrap border-b border-outline" role="button" tabindex="0" aria-label="Inspect FasalBudget project details" data-project-trigger="fasalbudget">
                 <img src="images/image_2.png" alt="FasalBudget agritech analytics preview" loading="lazy" class="project-thumb w-full h-44 sm:h-48 object-cover">
+                <div class="project-thumb-sheen" aria-hidden="true"></div>
+                <span class="project-thumb-badge font-mono text-mono-sm" aria-hidden="true">INSPECT QUEST</span>
               </div>
               <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
                 <header class="flex items-center justify-between gap-gutter-sm">
@@ -642,8 +646,10 @@
           <article class="project-card animated-border-card reveal-card bg-surface-container border border-outline rounded-lg overflow-hidden flex flex-col justify-between card-glow-shadow" data-tilt-card data-repo-match="collage_web_site">
             <div class="card-spotlight" aria-hidden="true"></div>
             <div class="relative z-10">
-              <div class="project-thumb-wrap border-b border-outline">
+              <div class="project-thumb-wrap border-b border-outline" role="button" tabindex="0" aria-label="Inspect TechQuest 2027 project details" data-project-trigger="techquest">
                 <img src="images/image_3.png" alt="TechQuest 2027 symposium portal preview" loading="lazy" class="project-thumb w-full h-44 sm:h-48 object-cover">
+                <div class="project-thumb-sheen" aria-hidden="true"></div>
+                <span class="project-thumb-badge font-mono text-mono-sm" aria-hidden="true">INSPECT QUEST</span>
               </div>
               <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
                 <header class="flex items-center justify-between gap-gutter-sm">
@@ -686,8 +692,10 @@
           <article class="project-card animated-border-card reveal-card bg-surface-container border border-outline rounded-lg overflow-hidden flex flex-col justify-between card-glow-shadow" data-tilt-card data-repo-match="last-bell">
             <div class="card-spotlight" aria-hidden="true"></div>
             <div class="relative z-10">
-              <div class="project-thumb-wrap border-b border-outline">
+              <div class="project-thumb-wrap border-b border-outline" role="button" tabindex="0" aria-label="Inspect The Last Bell project details" data-project-trigger="lastbell">
                 <img src="images/image_4.png" alt="The Last Bell atmospheric twilight corridor preview" loading="lazy" class="project-thumb w-full h-44 sm:h-48 object-cover">
+                <div class="project-thumb-sheen" aria-hidden="true"></div>
+                <span class="project-thumb-badge font-mono text-mono-sm" aria-hidden="true">INSPECT QUEST</span>
               </div>
               <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
                 <header class="flex items-center justify-between gap-gutter-sm">
@@ -881,6 +889,40 @@
         </div>
       </div>
     </footer>
+  </div>
+
+  <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+    <div id="pm-backdrop" class="project-modal-backdrop"></div>
+    <div id="pm-dialog" class="project-modal-dialog bg-surface-container border border-outline-glow rounded-lg overflow-hidden card-glow-shadow">
+      <div class="relative border-b border-outline bg-surface">
+        <img id="pm-image" src="images/image_1.png" alt="" class="w-full h-48 sm:h-60 object-cover">
+        <button id="pm-close" type="button" aria-label="Close project details" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 border border-outline-glow text-on-surface hover:border-secondary hover:text-secondary flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+        <span id="pm-quest" class="absolute bottom-3 left-4 font-mono text-mono-sm bg-surface/90 text-secondary border border-outline rounded-full px-gutter-sm py-gutter-xs">QUEST 01</span>
+      </div>
+      <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 id="pm-title" class="font-headline text-headline-md text-on-surface">Project Title</h3>
+          <p id="pm-desc" class="font-body text-body-md text-on-surface-variant text-pretty"></p>
+        </div>
+        <div class="bg-surface-container-high border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-glow uppercase">QUEST ARCHITECTURE &amp; HIGHLIGHTS</span>
+          <ul id="pm-highlights" class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant list-disc list-inside"></ul>
+        </div>
+        <div id="pm-stack" class="flex flex-wrap gap-gutter-xs"></div>
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs border-t border-outline">
+          <a id="pm-github" href="https://github.com/shivammodi38" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs bg-surface-container-high text-on-surface font-label text-label-md px-gutter-md py-gutter-sm rounded border border-outline hover:border-primary transition-colors">
+            <span>View GitHub Repo</span>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_outward</span>
+          </a>
+          <a id="pm-demo" href="https://shivammodi38.github.io/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary font-label text-label-md px-gutter-md py-gutter-sm rounded border border-primary hover:bg-secondary hover:border-secondary transition-colors">
+            <span>Open Live Demo</span>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>

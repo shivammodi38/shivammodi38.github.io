@@ -743,6 +743,171 @@
         }
       });
     });
+
+    const modal = document.getElementById('project-modal');
+    const backdrop = document.getElementById('pm-backdrop');
+    const dialog = document.getElementById('pm-dialog');
+    const closeBtn = document.getElementById('pm-close');
+    const pmImg = document.getElementById('pm-image');
+    const pmQuest = document.getElementById('pm-quest');
+    const pmTitle = document.getElementById('pm-title');
+    const pmDesc = document.getElementById('pm-desc');
+    const pmHighlights = document.getElementById('pm-highlights');
+    const pmStack = document.getElementById('pm-stack');
+    const pmGithub = document.getElementById('pm-github');
+    const pmDemo = document.getElementById('pm-demo');
+
+    const PROJECT_DATA = {
+      caresphere: {
+        quest: 'QUEST 01',
+        title: 'CareSphere',
+        image: 'images/image_1.png',
+        alt: 'CareSphere healthcare triage dashboard preview',
+        desc: 'Patient-centric healthcare companion and triage dashboard focused on accessible symptom intake and clear appointment tracking.',
+        highlights: [
+          'Structured symptom intake flow with instant triage priority indicators',
+          'Responsive appointment tracking cards designed for clarity under stress',
+          'Modular vanilla JavaScript state updates with accessible form validation'
+        ],
+        stack: ['HTML', 'CSS', 'JavaScript'],
+        github: 'https://github.com/shivammodi38/CareSphere',
+        demo: 'https://shivammodi38.github.io/CareSphere/'
+      },
+      fasalbudget: {
+        quest: 'QUEST 02',
+        title: 'FasalBudget',
+        image: 'images/image_2.png',
+        alt: 'FasalBudget agricultural planning preview',
+        desc: 'Agricultural production planning and farm expense budgeting tool helping Bihar farmers track input costs and projected seasonal margins.',
+        highlights: [
+          'Categorizes seed, fertilizer, irrigation, and labor costs per crop cycle',
+          'Projects expected yield revenue and net profit margins cleanly',
+          'Built for low-friction mobile and desktop usability in rural workflows'
+        ],
+        stack: ['Python', 'JavaScript', 'HTML/CSS'],
+        github: 'https://github.com/shivammodi38/fasalbudget',
+        demo: 'https://shivammodi38.github.io/fasalbudget/'
+      },
+      techquest: {
+        quest: 'QUEST 03',
+        title: 'TechQuest 2027',
+        image: 'images/image_3.png',
+        alt: 'TechQuest 2027 college festival portal preview',
+        desc: 'Responsive college festival website featuring event details, technical tracks, schedules, student registration, and downloadable brochures.',
+        highlights: [
+          'Multi-track event discovery with clear schedule and rule breakdowns',
+          'Student team registration interface with responsive mobile navigation',
+          'Downloadable event brochures and clean dark-mode visual hierarchy'
+        ],
+        stack: ['HTML', 'CSS', 'JavaScript'],
+        github: 'https://github.com/shivammodi38/collage_web_site',
+        demo: ''
+      },
+      lastbell: {
+        quest: 'QUEST 04',
+        title: 'The Last Bell',
+        image: 'images/image_4.png',
+        alt: 'The Last Bell interactive narrative preview',
+        desc: 'Interactive narrative web experience blending atmospheric visual storytelling with branching state-driven choices.',
+        highlights: [
+          'State-machine narrative engine tracking player decisions across scenes',
+          'Atmospheric lighting cues and smooth scene-to-scene transitions',
+          'Zero-dependency vanilla JavaScript architecture'
+        ],
+        stack: ['JavaScript', 'HTML/CSS'],
+        github: 'https://github.com/shivammodi38',
+        demo: ''
+      }
+    };
+
+    let lastTrigger = null;
+
+    function openProjectModal(key, triggerEl) {
+      const data = PROJECT_DATA[key];
+      if (!modal || !data) return;
+      lastTrigger = triggerEl || null;
+
+      if (pmImg) {
+        pmImg.src = data.image;
+        pmImg.alt = data.alt;
+      }
+      if (pmQuest) pmQuest.textContent = data.quest;
+      if (pmTitle) pmTitle.textContent = data.title;
+      if (pmDesc) pmDesc.textContent = data.desc;
+      if (pmHighlights) {
+        pmHighlights.innerHTML = data.highlights.map((item) => `<li>${item}</li>`).join('');
+      }
+      if (pmStack) {
+        pmStack.innerHTML = data.stack
+          .map((tech) => `<span class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant border border-outline rounded-full px-gutter-sm py-gutter-xs">${tech}</span>`)
+          .join('');
+      }
+      if (pmGithub) pmGithub.href = data.github;
+      if (pmDemo) {
+        if (data.demo) {
+          pmDemo.href = data.demo;
+          pmDemo.hidden = false;
+        } else {
+          pmDemo.hidden = true;
+        }
+      }
+
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+
+      if (hasGSAP && !prefersReducedMotion) {
+        window.gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' });
+        window.gsap.fromTo(
+          dialog,
+          { opacity: 0, scale: 0.94, y: 18 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: 'power3.out' }
+        );
+      }
+
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeProjectModal() {
+      if (!modal || modal.hidden) return;
+      const finishClose = () => {
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        if (lastTrigger) lastTrigger.focus();
+      };
+
+      if (hasGSAP && !prefersReducedMotion) {
+        window.gsap.to(backdrop, { opacity: 0, duration: 0.2, ease: 'power2.in' });
+        window.gsap.to(dialog, {
+          opacity: 0,
+          scale: 0.96,
+          y: 12,
+          duration: 0.2,
+          ease: 'power2.in',
+          onComplete: finishClose
+        });
+      } else {
+        finishClose();
+      }
+    }
+
+    document.querySelectorAll('[data-project-trigger]').forEach((trigger) => {
+      const key = trigger.getAttribute('data-project-trigger');
+      trigger.addEventListener('click', () => openProjectModal(key, trigger));
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openProjectModal(key, trigger);
+        }
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeProjectModal);
+    if (backdrop) backdrop.addEventListener('click', closeProjectModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.hidden) {
+        closeProjectModal();
+      }
+    });
   }
 
   function spawnGoldenParticles(container) {

@@ -495,15 +495,84 @@ body {
 .project-thumb-wrap {
   overflow: hidden;
   position: relative;
+  cursor: pointer;
 }
 
 .project-thumb {
-  transition: transform 550ms cubic-bezier(0.2, 0, 0, 1);
+  transition: transform 600ms cubic-bezier(0.2, 0, 0, 1);
   will-change: transform;
 }
 
 .project-card:hover .project-thumb {
   transform: scale(1.06);
+}
+
+.project-thumb-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(0, 194, 199, 0.14) 46%,
+    rgba(245, 247, 247, 0.12) 50%,
+    rgba(255, 170, 51, 0.1) 54%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 750ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+
+.project-card:hover .project-thumb-sheen {
+  transform: translateX(110%);
+}
+
+.project-thumb-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(9, 15, 16, 0.88);
+  border: 1px solid rgba(0, 194, 199, 0.55);
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 220ms ease, transform 220ms ease, border-color 200ms ease;
+  pointer-events: none;
+}
+
+.project-thumb-wrap:hover .project-thumb-badge,
+.project-thumb-wrap:focus-visible .project-thumb-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.project-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 15, 16, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.project-modal-dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
 }
 
 .project-details-panel {
