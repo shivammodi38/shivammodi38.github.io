@@ -449,27 +449,64 @@
       }
     });
 
-    document.querySelectorAll('.project-thumb-wrap').forEach((wrap) => {
-      const img = wrap.querySelector('.project-thumb');
+    document.querySelectorAll('.project-card').forEach((card) => {
+      const wrap = card.querySelector('.project-thumb-wrap');
+      const img = card.querySelector('.project-thumb');
+      const title = card.querySelector('.project-title');
+      const badges = card.querySelectorAll('.project-tech-badge');
+
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: wrap,
-          start: 'top 88%',
+          trigger: card,
+          start: 'top 86%',
           once: true
         }
       });
 
-      tl.fromTo(
-        wrap,
-        { clipPath: 'inset(100% 0% 0% 0%)' },
-        { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'power3.out', clearProps: 'clipPath' }
-      );
+      if (wrap) {
+        tl.fromTo(
+          wrap,
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.72, ease: 'power3.out', clearProps: 'clipPath' }
+        );
+      }
 
       if (img) {
         tl.from(
           img,
-          { scale: 1.08, duration: 0.85, ease: 'power2.out', clearProps: 'transform' },
+          { scale: 1.07, duration: 0.8, ease: 'power2.out', clearProps: 'transform' },
           '<'
+        );
+
+        gsap.fromTo(
+          img,
+          { yPercent: -5 },
+          {
+            yPercent: 5,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: wrap || card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
+      }
+
+      if (title) {
+        tl.from(
+          title,
+          { y: 10, opacity: 0, duration: 0.38, ease: 'power2.out', clearProps: 'transform,opacity' },
+          '-=0.4'
+        );
+      }
+
+      if (badges.length > 0) {
+        tl.from(
+          badges,
+          { y: 8, opacity: 0, duration: 0.32, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' },
+          '-=0.22'
         );
       }
     });
@@ -666,12 +703,13 @@
           card.style.setProperty('--spot-y', `${y}px`);
 
           if (hasGSAP) {
+            const rotY = Math.max(-4, Math.min(4, nx * 8));
+            const rotX = Math.max(-4, Math.min(4, -ny * 8));
             window.gsap.to(card, {
-              rotateY: nx * 7,
-              rotateX: -ny * 7,
-              scale: 1.012,
+              rotateY: rotY,
+              rotateX: rotX,
               transformPerspective: 950,
-              duration: 0.32,
+              duration: 0.35,
               ease: 'power2.out',
               overwrite: 'auto'
             });
@@ -683,9 +721,8 @@
             window.gsap.to(card, {
               rotateX: 0,
               rotateY: 0,
-              scale: 1,
-              duration: 0.72,
-              ease: 'elastic.out(1, 0.55)'
+              duration: 0.65,
+              ease: 'power3.out'
             });
           }
         });

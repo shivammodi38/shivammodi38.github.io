@@ -55,6 +55,12 @@
 
 ### `// PROJECT QUESTS (4 FEATURED BUILDS)`
 
+<div align="center">
+
+<img src="./assets/projects-showcase.svg" width="100%" alt="4 Featured Project Quests" />
+
+</div>
+
 <table>
   <tr>
     <td width="50%" valign="top">

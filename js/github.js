@@ -7,6 +7,7 @@
   const EVENTS_API = `https://api.github.com/users/${USERNAME}/events/public?per_page=100`;
 
   const statusBadge = document.getElementById('github-status-badge');
+  const syncDot = document.getElementById('github-sync-dot');
   const reposEl = document.getElementById('gh-repos-count');
   const followersEl = document.getElementById('gh-followers-count');
   const starsEl = document.getElementById('gh-stars-count');
@@ -25,6 +26,7 @@
   let activityChartInstance = null;
   let githubDataCache = null;
   let hasAnimatedCharts = false;
+  let lineDrawProgress = 0;
 
   const LANG_COLORS = [
     '#00C2C7',
@@ -35,16 +37,33 @@
     '#9CAEB0'
   ];
 
+  function pulseSyncIndicator() {
+    if (!syncDot) return;
+    syncDot.classList.remove('bg-warning', 'bg-error');
+    syncDot.classList.add('bg-success');
+    if (!prefersReducedMotion && typeof window.gsap !== 'undefined') {
+      window.gsap.fromTo(
+        syncDot,
+        { scale: 1, boxShadow: '0 0 0 0 rgba(52, 211, 153, 0.7)' },
+        { scale: 1.35, boxShadow: '0 0 0 6px rgba(52, 211, 153, 0)', duration: 0.75, ease: 'power2.out', clearProps: 'transform,boxShadow' }
+      );
+    }
+  }
+
   function animateCounter(el, targetValue) {
     if (!el || typeof targetValue !== 'number') return;
+    const current = parseInt(el.textContent, 10);
+    const startVal = Number.isFinite(current) ? current : 0;
+
     if (prefersReducedMotion || typeof window.gsap === 'undefined') {
       el.textContent = String(targetValue);
       return;
     }
-    const obj = { val: 0 };
+
+    const obj = { val: startVal };
     window.gsap.to(obj, {
       val: targetValue,
-      duration: 1.15,
+      duration: 1.05,
       ease: 'power3.out',
       onUpdate: () => {
         el.textContent = String(Math.round(obj.val));
@@ -107,21 +126,100 @@
       return;
     }
 
-    window.gsap.to(cells, {
-      opacity: 1,
-      scale: 1,
-      duration: 0.35,
-      stagger: 0.025,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: heatmapGrid,
-        start: 'top 88%',
-        once: true
+    const chronological = [];
+    for (let col = 0; col < 12; col++) {
+      if (cells[col]) chronological.push(cells[col]);
+      if (cells[col + 12]) chronological.push(cells[col + 12]);
+    }
+
+    window.gsap.fromTo(
+      chronological,
+      { opacity: 0, boxShadow: '0 0 0 rgba(0, 194, 199, 0)' },
+      {
+        opacity: 1,
+        boxShadow: '0 0 6px rgba(0, 194, 199, 0.12)',
+        duration: 0.38,
+        stagger: 0.028,
+        ease: 'power2.out',
+        clearProps: 'boxShadow',
+        scrollTrigger: {
+          trigger: heatmapGrid,
+          start: 'top 88%',
+          once: true
+        }
       }
-    });
+    );
   }
 
-  function renderCharts(repos, events) {
+  const leadingLightCrosshairPlugin = {
+    id: 'leadingLightCrosshair',
+    beforeDatasetsDraw(chart) {
+      if (lineDrawProgress >= 1) return;
+      const area = chart.chartArea;
+      if (!area) return;
+      const ctx = chart.ctx;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(
+        area.left - 6,
+        area.top - 10,
+        (area.right - area.left + 12) * lineDrawProgress,
+        area.bottom - area.top + 20
+      );
+      ctx.clip();
+    },
+    afterDatasetsDraw(chart) {
+      const ctx = chart.ctx;
+      const area = chart.chartArea;
+      if (!area) return;
+
+      if (lineDrawProgress < 1) {
+        ctx.restore();
+        const meta = chart.getDatasetMeta(0);
+        if (meta && meta.data && meta.data.length > 0) {
+          const targetX = area.left + (area.right - area.left) * lineDrawProgress;
+          let activePt = meta.data[0];
+          for (let i = 0; i < meta.data.length; i++) {
+            if (meta.data[i].x <= targetX) activePt = meta.data[i];
+          }
+          if (activePt) {
+            ctx.save();
+            const grad = ctx.createRadialGradient(activePt.x, activePt.y, 1, activePt.x, activePt.y, 14);
+            grad.addColorStop(0, 'rgba(245, 247, 247, 0.95)');
+            grad.addColorStop(0.35, 'rgba(0, 194, 199, 0.6)');
+            grad.addColorStop(1, 'rgba(0, 194, 199, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(activePt.x, activePt.y, 14, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+
+      if (chart.tooltip && chart.tooltip._active && chart.tooltip._active.length > 0) {
+        const activePoint = chart.tooltip._active[0].element;
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(0, 194, 199, 0.45)';
+        ctx.moveTo(activePoint.x, area.top);
+        ctx.lineTo(activePoint.x, area.bottom);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.arc(activePoint.x, activePoint.y, 6, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 170, 51, 0.85)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  };
+
+  function renderOrUpdateCharts(repos, events) {
     if (typeof window.Chart === 'undefined') return;
 
     const langCounts = {};
@@ -138,8 +236,6 @@
       .slice(0, 5);
 
     if (langCanvas) {
-      if (langChartInstance) langChartInstance.destroy();
-
       if (sortedLangs.length === 0) {
         if (langStatus) langStatus.textContent = 'NO LANGUAGE DATA';
       } else {
@@ -153,42 +249,48 @@
             .join('');
         }
 
-        langChartInstance = new window.Chart(langCanvas.getContext('2d'), {
-          type: 'doughnut',
-          data: {
-            labels,
-            datasets: [{
-              data: values,
-              backgroundColor: palette,
-              borderColor: '#0D191B',
-              borderWidth: 2
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '65%',
-            animation: {
-              duration: prefersReducedMotion ? 0 : 900
+        if (langChartInstance) {
+          langChartInstance.data.labels = labels;
+          langChartInstance.data.datasets[0].data = values;
+          langChartInstance.data.datasets[0].backgroundColor = palette;
+          langChartInstance.update('active');
+        } else {
+          langChartInstance = new window.Chart(langCanvas.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+              labels,
+              datasets: [{
+                data: values,
+                backgroundColor: palette,
+                borderColor: '#0D191B',
+                borderWidth: 2
+              }]
             },
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                backgroundColor: '#090F10',
-                borderColor: '#164447',
-                borderWidth: 1,
-                titleColor: '#F5F7F7',
-                bodyColor: '#9CAEB0'
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '65%',
+              animation: {
+                duration: prefersReducedMotion ? 0 : 950,
+                easing: 'easeOutQuart'
+              },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: '#090F10',
+                  borderColor: '#164447',
+                  borderWidth: 1,
+                  titleColor: '#F5F7F7',
+                  bodyColor: '#9CAEB0'
+                }
               }
             }
-          }
-        });
+          });
+        }
       }
     }
 
     if (activityCanvas) {
-      if (activityChartInstance) activityChartInstance.destroy();
-
       const weekBuckets = [0, 0, 0, 0, 0, 0];
       const now = Date.now();
       const weekMs = 7 * 24 * 60 * 60 * 1000;
@@ -204,57 +306,90 @@
       }
 
       const weekLabels = ['W-5', 'W-4', 'W-3', 'W-2', 'W-1', 'Now'];
-      activityChartInstance = new window.Chart(activityCanvas.getContext('2d'), {
-        type: 'line',
-        data: {
-          labels: weekLabels,
-          datasets: [{
-            label: 'Public Events',
-            data: weekBuckets,
-            borderColor: '#00C2C7',
-            backgroundColor: 'rgba(0, 194, 199, 0.14)',
-            pointBackgroundColor: '#FFAA33',
-            pointBorderColor: '#090F10',
-            pointRadius: 3.5,
-            borderWidth: 2,
-            fill: true,
-            tension: 0.35
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: {
-            duration: prefersReducedMotion ? 0 : 950
+
+      if (activityChartInstance) {
+        activityChartInstance.data.labels = weekLabels;
+        activityChartInstance.data.datasets[0].data = weekBuckets;
+        activityChartInstance.update('active');
+      } else {
+        lineDrawProgress = prefersReducedMotion || typeof window.gsap === 'undefined' ? 1 : 0;
+
+        activityChartInstance = new window.Chart(activityCanvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: weekLabels,
+            datasets: [{
+              label: 'Public Events',
+              data: weekBuckets,
+              borderColor: '#00C2C7',
+              backgroundColor: 'rgba(0, 194, 199, 0.14)',
+              pointBackgroundColor: '#FFAA33',
+              pointBorderColor: '#090F10',
+              pointRadius: 3.5,
+              pointHoverRadius: 5.5,
+              borderWidth: 2,
+              fill: true,
+              tension: 0.35
+            }]
           },
-          scales: {
-            x: {
-              grid: { color: 'rgba(22, 68, 71, 0.35)' },
-              ticks: { color: '#9CAEB0', font: { family: 'JetBrains Mono', size: 10 } }
+          plugins: [leadingLightCrosshairPlugin],
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+              mode: 'index',
+              intersect: false
             },
-            y: {
-              beginAtZero: true,
-              suggestedMax: 5,
-              grid: { color: 'rgba(22, 68, 71, 0.35)' },
-              ticks: {
-                precision: 0,
-                color: '#9CAEB0',
-                font: { family: 'JetBrains Mono', size: 10 }
+            animation: {
+              duration: prefersReducedMotion ? 0 : 400
+            },
+            scales: {
+              x: {
+                grid: { color: 'rgba(22, 68, 71, 0.35)' },
+                ticks: { color: '#9CAEB0', font: { family: 'JetBrains Mono', size: 10 } }
+              },
+              y: {
+                beginAtZero: true,
+                suggestedMax: 5,
+                grid: { color: 'rgba(22, 68, 71, 0.35)' },
+                ticks: {
+                  precision: 0,
+                  color: '#9CAEB0',
+                  font: { family: 'JetBrains Mono', size: 10 }
+                }
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#090F10',
+                borderColor: '#00C2C7',
+                borderWidth: 1,
+                titleColor: '#F5F7F7',
+                bodyColor: '#9CAEB0',
+                padding: 8
               }
             }
-          },
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#090F10',
-              borderColor: '#164447',
-              borderWidth: 1,
-              titleColor: '#F5F7F7',
-              bodyColor: '#9CAEB0'
-            }
           }
+        });
+
+        if (lineDrawProgress < 1 && typeof window.gsap !== 'undefined') {
+          const progObj = { val: 0 };
+          window.gsap.to(progObj, {
+            val: 1,
+            duration: 1.25,
+            ease: 'power2.out',
+            onUpdate: () => {
+              lineDrawProgress = progObj.val;
+              if (activityChartInstance) activityChartInstance.draw();
+            },
+            onComplete: () => {
+              lineDrawProgress = 1;
+              if (activityChartInstance) activityChartInstance.draw();
+            }
+          });
         }
-      });
+      }
     }
   }
 
@@ -283,17 +418,21 @@
       statusBadge.classList.remove('text-glow');
       statusBadge.classList.add('text-warning');
     }
+    if (syncDot) {
+      syncDot.classList.remove('bg-success');
+      syncDot.classList.add('bg-warning');
+    }
     if (errorNote) {
       errorNote.textContent = message;
       errorNote.hidden = false;
     }
     if (langStatus) langStatus.textContent = 'UNAVAILABLE';
     if (trendStatus) trendStatus.textContent = 'UNAVAILABLE';
-    renderHeatmap([]);
+    if (!hasAnimatedCharts) renderHeatmap([]);
   }
 
-  async function loadGitHubTelemetry() {
-    if (statusBadge) statusBadge.textContent = 'LOADING // @shivammodi38';
+  async function loadGitHubTelemetry(isRefresh) {
+    if (!isRefresh && statusBadge) statusBadge.textContent = 'LOADING // @shivammodi38';
 
     try {
       const [userRes, reposRes, eventsRes] = await Promise.all([
@@ -328,7 +467,17 @@
         statusBadge.classList.add('text-glow');
       }
 
+      pulseSyncIndicator();
       matchProjectRepoLinks(repos);
+
+      if (isRefresh && hasAnimatedCharts) {
+        animateCounter(reposEl, githubDataCache.user.public_repos ?? 0);
+        animateCounter(followersEl, githubDataCache.user.followers ?? 0);
+        animateCounter(starsEl, githubDataCache.totalStars ?? 0);
+        renderOrUpdateCharts(githubDataCache.repos, githubDataCache.events);
+        return;
+      }
+
       renderHeatmap(events);
 
       const githubSection = document.getElementById('github');
@@ -338,7 +487,7 @@
         animateCounter(reposEl, githubDataCache.user.public_repos ?? 0);
         animateCounter(followersEl, githubDataCache.user.followers ?? 0);
         animateCounter(starsEl, githubDataCache.totalStars ?? 0);
-        renderCharts(githubDataCache.repos, githubDataCache.events);
+        renderOrUpdateCharts(githubDataCache.repos, githubDataCache.events);
       };
 
       if ('IntersectionObserver' in window && githubSection) {
@@ -360,5 +509,10 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', loadGitHubTelemetry);
+  document.addEventListener('DOMContentLoaded', () => {
+    loadGitHubTelemetry(false);
+    setInterval(() => {
+      if (!document.hidden) loadGitHubTelemetry(true);
+    }, 300000);
+  });
 })();
