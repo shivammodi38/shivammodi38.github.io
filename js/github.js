@@ -21,6 +21,15 @@
   const trendStatus = document.getElementById('gh-trend-status');
   const langCanvas = document.getElementById('gh-lang-chart');
   const activityCanvas = document.getElementById('gh-activity-chart');
+  const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  let heatmapTooltip = null;
+  if (!isTouchDevice) {
+    heatmapTooltip = document.createElement('div');
+    heatmapTooltip.className = 'gh-heatmap-tooltip';
+    heatmapTooltip.setAttribute('role', 'tooltip');
+    document.body.appendChild(heatmapTooltip);
+  }
   const repoToggleBtn = document.getElementById('gh-repo-toggle');
   const repoDrawer = document.getElementById('gh-repo-drawer');
   const repoDrawerCount = document.getElementById('gh-repo-drawer-count');
@@ -119,6 +128,19 @@
         cell.classList.add('bg-secondary');
       }
       cell.title = `${count} public event${count === 1 ? '' : 's'} in window #${index + 1}`;
+      if (heatmapTooltip) {
+        const label = `${count} public event${count === 1 ? '' : 's'} · Window #${index + 1}`;
+        cell.addEventListener('pointerenter', () => {
+          const rect = cell.getBoundingClientRect();
+          heatmapTooltip.textContent = label;
+          heatmapTooltip.style.left = `${rect.left + rect.width / 2}px`;
+          heatmapTooltip.style.top = `${rect.top}px`;
+          heatmapTooltip.classList.add('is-visible');
+        });
+        cell.addEventListener('pointerleave', () => {
+          heatmapTooltip.classList.remove('is-visible');
+        });
+      }
       heatmapGrid.appendChild(cell);
     });
 

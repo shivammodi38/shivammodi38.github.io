@@ -223,12 +223,12 @@
     buttons.forEach((btn) => {
       btn.addEventListener('pointermove', (e) => {
         const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.28;
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.24;
         gsap.to(btn, {
           x: dx,
           y: dy,
-          duration: 0.3,
+          duration: 0.22,
           ease: 'power2.out',
           overwrite: 'auto'
         });
@@ -238,8 +238,8 @@
         gsap.to(btn, {
           x: 0,
           y: 0,
-          duration: 0.65,
-          ease: 'elastic.out(1, 0.42)'
+          duration: 0.38,
+          ease: 'back.out(1.4)'
         });
       });
     });
@@ -1132,11 +1132,68 @@
     }
   }
 
+  function initSurfaceHovers() {
+    if (isTouchDevice || prefersReducedMotion || !hasGSAP) return;
+    const gsap = window.gsap;
+    const surfaces = document.querySelectorAll('.reveal-card, .skill-card, .achievement-card');
+
+    surfaces.forEach((card) => {
+      if (card.hasAttribute('data-tilt-card')) return;
+
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const nx = x / rect.width - 0.5;
+        const ny = y / rect.height - 0.5;
+
+        card.style.setProperty('--spot-x', `${x}px`);
+        card.style.setProperty('--spot-y', `${y}px`);
+        card.style.setProperty('--spot-opacity', '1');
+
+        const rotY = Math.max(-3.5, Math.min(3.5, nx * 7));
+        const rotX = Math.max(-3.5, Math.min(3.5, -ny * 7));
+
+        gsap.to(card, {
+          rotateY: rotY,
+          rotateX: rotX,
+          transformPerspective: 950,
+          duration: 0.26,
+          ease: 'power2.out',
+          overwrite: 'auto'
+        });
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--spot-opacity', '0');
+        gsap.to(card, {
+          rotateX: 0,
+          rotateY: 0,
+          duration: 0.34,
+          ease: 'power2.out'
+        });
+      });
+    });
+
+    document.querySelectorAll('.achievement-card').forEach((card) => {
+      const sweep = card.querySelector('.achievement-sweep');
+      if (!sweep) return;
+      card.addEventListener('pointerenter', () => {
+        gsap.fromTo(
+          sweep,
+          { xPercent: 0 },
+          { xPercent: 340, duration: 0.38, ease: 'power2.out', overwrite: 'auto' }
+        );
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initDeveloperJourney();
     initEditableSkills();
     initCursorSpotlight();
     initMagneticButtons();
+    initSurfaceHovers();
     initTextDecoding();
     initScrollReveals();
     initSkillTree();
