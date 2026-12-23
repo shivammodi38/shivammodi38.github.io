@@ -136,7 +136,7 @@
 
   function spawnPulse(x, y, power) {
     const isAmber = state.hoverMix > 0.5 || power > 0.45;
-    const rgb = isAmber ? '255, 170, 51' : '0, 194, 199';
+    const rgb = isAmber ? '255, 102, 117' : '255, 51, 71';
 
     shockwaves.push({
       x,
@@ -159,7 +159,7 @@
         size: 1.8 + Math.random() * 1.4,
         life: 1,
         decay: 0.032 + Math.random() * 0.02,
-        rgb: i % 3 === 0 ? '255, 170, 51' : '0, 194, 199'
+        rgb: i % 3 === 0 ? '255, 102, 117' : '255, 51, 71'
       });
     }
   }
@@ -272,7 +272,7 @@
       ctx.save();
       ctx.translate(state.x, state.y);
       ctx.rotate(state.angleCCW);
-      ctx.strokeStyle = `rgba(255, 170, 51, ${0.32 + state.hoverMix * 0.42 + state.charge * 0.25})`;
+      ctx.strokeStyle = `rgba(255, 102, 117, ${0.32 + state.hoverMix * 0.42 + state.charge * 0.25})`;
       ctx.lineWidth = 1.1;
       ctx.setLineDash([4, 5]);
       ctx.beginPath();

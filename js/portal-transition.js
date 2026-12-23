@@ -117,7 +117,7 @@
 
     master.to(cloneCard, {
       rotateY: 360,
-      borderColor: '#FFAA33',
+      borderColor: '#FF6675',
       duration: 0.5,
       ease: 'power2.inOut'
     }, 0.52);

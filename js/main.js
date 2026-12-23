@@ -101,12 +101,12 @@
   }
 
   const BG_SECTION_THEMES = {
-    overview: { teal: 'rgba(0, 194, 199, 0.09)', amber: 'rgba(255, 170, 51, 0.04)' },
-    skills: { teal: 'rgba(0, 139, 149, 0.11)', amber: 'rgba(0, 194, 199, 0.05)' },
-    projects: { teal: 'rgba(0, 194, 199, 0.08)', amber: 'rgba(255, 170, 51, 0.07)' },
-    github: { teal: 'rgba(0, 194, 199, 0.11)', amber: 'rgba(232, 160, 75, 0.05)' },
-    achievements: { teal: 'rgba(0, 139, 149, 0.07)', amber: 'rgba(255, 170, 51, 0.09)' },
-    contact: { teal: 'rgba(0, 194, 199, 0.10)', amber: 'rgba(255, 170, 51, 0.06)' }
+    overview: { teal: 'rgba(255, 51, 71, 0.09)', amber: 'rgba(255, 102, 117, 0.04)' },
+    skills: { teal: 'rgba(220, 38, 38, 0.11)', amber: 'rgba(255, 51, 71, 0.05)' },
+    projects: { teal: 'rgba(255, 51, 71, 0.08)', amber: 'rgba(255, 102, 117, 0.07)' },
+    github: { teal: 'rgba(255, 51, 71, 0.11)', amber: 'rgba(153, 15, 36, 0.05)' },
+    achievements: { teal: 'rgba(220, 38, 38, 0.07)', amber: 'rgba(255, 102, 117, 0.09)' },
+    contact: { teal: 'rgba(255, 51, 71, 0.10)', amber: 'rgba(255, 102, 117, 0.06)' }
   };
 
   function applyBackgroundTheme(id) {

@@ -1,16 +1,16 @@
 :root {
-  --bg-canvas: #090F10;
-  --bg-card: #0D191B;
-  --bg-card-high: #132326;
-  --accent-primary: #008B95;
-  --accent-glow: #00C2C7;
-  --accent-amber: #FFAA33;
-  --accent-gold: #E8A04B;
+  --bg-canvas: #08090B;
+  --bg-card: #121316;
+  --bg-card-high: #191A1F;
+  --accent-primary: #DC2626;
+  --accent-glow: #FF3347;
+  --accent-amber: #FF6675;
+  --accent-gold: #990F24;
   --text-primary: #F5F7F7;
-  --text-secondary: #9CAEB0;
-  --border-subtle: #164447;
-  --bg-wash-teal: rgba(0, 194, 199, 0.09);
-  --bg-wash-amber: rgba(255, 170, 51, 0.05);
+  --text-secondary: #9CA3AF;
+  --border-subtle: #392027;
+  --bg-wash-teal: rgba(255, 51, 71, 0.09);
+  --bg-wash-amber: rgba(255, 102, 117, 0.05);
 }
 
 @property --border-angle {
@@ -68,7 +68,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(circle at 50% 45%, rgba(0, 139, 149, 0.14), rgba(9, 15, 16, 0.98) 65%);
+  background: radial-gradient(circle at 50% 45%, rgba(220, 38, 38, 0.14), rgba(8, 9, 11, 0.98) 65%);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -80,14 +80,14 @@ body {
 .boot-frame {
   width: 100%;
   max-width: 460px;
-  background: rgba(13, 25, 27, 0.95);
+  background: rgba(18, 19, 22, 0.95);
   border: 1px solid var(--accent-primary);
   border-radius: 12px;
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  box-shadow: 0 20px 50px -15px rgba(0, 194, 199, 0.25);
+  box-shadow: 0 20px 50px -15px rgba(255, 51, 71, 0.25);
 }
 
 .dynamic-bg-wash {
@@ -115,8 +115,8 @@ body {
   opacity: 0;
   background: radial-gradient(
     circle,
-    rgba(0, 194, 199, 0.085) 0%,
-    rgba(255, 170, 51, 0.03) 36%,
+    rgba(255, 51, 71, 0.085) 0%,
+    rgba(255, 102, 117, 0.03) 36%,
     transparent 68%
   );
   will-change: transform, opacity;
@@ -134,7 +134,7 @@ body {
 
 .circuit-trace {
   fill: none;
-  stroke: rgba(22, 68, 71, 0.55);
+  stroke: rgba(57, 32, 39, 0.55);
   stroke-width: 1;
 }
 
@@ -166,7 +166,7 @@ body {
 }
 
 .card-glow-shadow {
-  box-shadow: 0 12px 32px -12px rgba(0, 194, 199, 0.14);
+  box-shadow: 0 12px 32px -12px rgba(255, 51, 71, 0.14);
 }
 
 .animated-border-card {
@@ -181,11 +181,11 @@ body {
   padding: 1px;
   background: conic-gradient(
     from var(--border-angle),
-    rgba(22, 68, 71, 0.6) 0deg,
-    rgba(0, 194, 199, 0.75) 75deg,
-    rgba(22, 68, 71, 0.6) 150deg,
-    rgba(255, 170, 51, 0.65) 245deg,
-    rgba(22, 68, 71, 0.6) 360deg
+    rgba(57, 32, 39, 0.6) 0deg,
+    rgba(255, 51, 71, 0.75) 75deg,
+    rgba(57, 32, 39, 0.6) 150deg,
+    rgba(255, 102, 117, 0.65) 245deg,
+    rgba(57, 32, 39, 0.6) 360deg
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -213,7 +213,7 @@ body {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: rgba(22, 68, 71, 0.45);
+  background: rgba(57, 32, 39, 0.45);
   overflow: hidden;
   pointer-events: none;
 }
@@ -270,8 +270,8 @@ body {
 .hero-ambient-glow {
   background: radial-gradient(
     ellipse 60% 50% at 68% 45%,
-    rgba(0, 194, 199, 0.14) 0%,
-    rgba(0, 139, 149, 0.06) 45%,
+    rgba(255, 51, 71, 0.14) 0%,
+    rgba(220, 38, 38, 0.06) 45%,
     transparent 75%
   );
   pointer-events: none;
@@ -285,13 +285,13 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 194, 199, 0.15) 20%,
-    rgba(0, 194, 199, 0.7) 50%,
-    rgba(255, 170, 51, 0.4) 65%,
-    rgba(0, 194, 199, 0.15) 80%,
+    rgba(255, 51, 71, 0.15) 20%,
+    rgba(255, 51, 71, 0.7) 50%,
+    rgba(255, 102, 117, 0.4) 65%,
+    rgba(255, 51, 71, 0.15) 80%,
     transparent 100%
   );
-  box-shadow: 0 0 12px rgba(0, 194, 199, 0.45);
+  box-shadow: 0 0 12px rgba(255, 51, 71, 0.45);
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
@@ -324,8 +324,8 @@ body {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(0, 194, 199, 0.18) 28deg,
-    rgba(255, 170, 51, 0.1) 44deg,
+    rgba(255, 51, 71, 0.18) 28deg,
+    rgba(255, 102, 117, 0.1) 44deg,
     transparent 64deg,
     transparent 360deg
   );
@@ -341,9 +341,9 @@ body {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(0, 194, 199, 0.12) 48%,
-    rgba(0, 194, 199, 0.28) 50%,
-    rgba(0, 194, 199, 0.12) 52%,
+    rgba(255, 51, 71, 0.12) 48%,
+    rgba(255, 51, 71, 0.28) 50%,
+    rgba(255, 51, 71, 0.12) 52%,
     transparent 100%
   );
   height: 36%;
@@ -353,7 +353,7 @@ body {
 }
 
 .avatar-grid-overlay {
-  background-image: linear-gradient(rgba(0, 194, 199, 0.04) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(255, 51, 71, 0.04) 1px, transparent 1px);
   background-size: 100% 6px;
   pointer-events: none;
 }
@@ -389,7 +389,7 @@ body {
   position: relative;
   overflow: hidden;
   background: linear-gradient(90deg, var(--accent-primary), var(--accent-glow));
-  box-shadow: 0 0 10px rgba(0, 194, 199, 0.35);
+  box-shadow: 0 0 10px rgba(255, 51, 71, 0.35);
   transition: width 500ms cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -429,11 +429,11 @@ body {
 .skill-tree-node.is-active rect {
   stroke: var(--accent-glow);
   stroke-width: 2;
-  fill: #0A2E33;
+  fill: #2B0B11;
 }
 
 .skill-tree-node.is-active {
-  filter: drop-shadow(0 0 8px rgba(0, 194, 199, 0.38));
+  filter: drop-shadow(0 0 8px rgba(255, 51, 71, 0.38));
 }
 
 .skill-tree-node.is-amber-active rect {
@@ -453,12 +453,12 @@ body {
 
 .skill-card.is-highlighted {
   border-color: var(--accent-glow);
-  box-shadow: 0 0 0 1px rgba(0, 194, 199, 0.3), 0 12px 28px -12px rgba(0, 194, 199, 0.25);
+  box-shadow: 0 0 0 1px rgba(255, 51, 71, 0.3), 0 12px 28px -12px rgba(255, 51, 71, 0.25);
 }
 
 .skill-edit-active .skill-level-select {
   border-color: var(--accent-amber);
-  box-shadow: 0 0 0 1px rgba(255, 170, 51, 0.25);
+  box-shadow: 0 0 0 1px rgba(255, 102, 117, 0.25);
 }
 
 .project-card {
@@ -470,7 +470,7 @@ body {
 
 .project-card:hover {
   border-color: var(--accent-glow);
-  box-shadow: 0 16px 36px -14px rgba(0, 194, 199, 0.24);
+  box-shadow: 0 16px 36px -14px rgba(255, 51, 71, 0.24);
 }
 
 .project-card .card-spotlight {
@@ -481,8 +481,8 @@ body {
   transition: opacity 250ms ease;
   background: radial-gradient(
     420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(0, 194, 199, 0.12),
-    rgba(255, 170, 51, 0.04) 40%,
+    rgba(255, 51, 71, 0.12),
+    rgba(255, 102, 117, 0.04) 40%,
     transparent 70%
   );
   z-index: 1;
@@ -513,9 +513,9 @@ body {
   background: linear-gradient(
     115deg,
     transparent 20%,
-    rgba(0, 194, 199, 0.14) 46%,
+    rgba(255, 51, 71, 0.14) 46%,
     rgba(245, 247, 247, 0.12) 50%,
-    rgba(255, 170, 51, 0.1) 54%,
+    rgba(255, 102, 117, 0.1) 54%,
     transparent 80%
   );
   transform: translateX(-110%);
@@ -533,8 +533,8 @@ body {
   bottom: 12px;
   padding: 4px 10px;
   border-radius: 9999px;
-  background: rgba(9, 15, 16, 0.88);
-  border: 1px solid rgba(0, 194, 199, 0.55);
+  background: rgba(8, 9, 11, 0.88);
+  border: 1px solid rgba(255, 51, 71, 0.55);
   color: var(--text-primary);
   opacity: 0;
   transform: translateY(6px);
@@ -561,7 +561,7 @@ body {
 .project-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(9, 15, 16, 0.82);
+  background: rgba(8, 9, 11, 0.82);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -602,9 +602,9 @@ body {
   background: linear-gradient(
     110deg,
     transparent 0%,
-    rgba(255, 170, 51, 0.12) 45%,
-    rgba(232, 160, 75, 0.22) 50%,
-    rgba(255, 170, 51, 0.12) 55%,
+    rgba(255, 102, 117, 0.12) 45%,
+    rgba(153, 15, 36, 0.22) 50%,
+    rgba(255, 102, 117, 0.12) 55%,
     transparent 100%
   );
   pointer-events: none;
@@ -627,7 +627,7 @@ body {
   height: 4px;
   border-radius: 9999px;
   background: var(--accent-amber);
-  box-shadow: 0 0 6px rgba(255, 170, 51, 0.7);
+  box-shadow: 0 0 6px rgba(255, 102, 117, 0.7);
   opacity: 0;
 }
 
@@ -636,7 +636,7 @@ body {
 }
 
 .achievement-card.is-unlocked .achievement-trophy-glow {
-  filter: drop-shadow(0 0 8px rgba(255, 170, 51, 0.65));
+  filter: drop-shadow(0 0 8px rgba(255, 102, 117, 0.65));
 }
 
 .achievement-status-tag {
@@ -666,7 +666,7 @@ body {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 194, 199, 0.55), rgba(255, 170, 51, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 51, 71, 0.55), rgba(255, 102, 117, 0.45), transparent);
 }
 
 .footer-status-ping {
@@ -743,7 +743,7 @@ body {
 
 .journey-segment.is-completed {
   background: linear-gradient(90deg, var(--accent-primary), var(--accent-glow));
-  border-color: rgba(0, 194, 199, 0.65);
+  border-color: rgba(255, 51, 71, 0.65);
 }
 
 .journey-segment.is-completed::after {
@@ -757,9 +757,9 @@ body {
 }
 
 .journey-segment.is-in-progress {
-  background: rgba(255, 170, 51, 0.22);
-  border-color: rgba(255, 170, 51, 0.75);
-  box-shadow: 0 0 10px rgba(255, 170, 51, 0.18);
+  background: rgba(255, 102, 117, 0.22);
+  border-color: rgba(255, 102, 117, 0.75);
+  box-shadow: 0 0 10px rgba(255, 102, 117, 0.18);
 }
 
 .journey-milestone-item {
@@ -769,13 +769,13 @@ body {
   gap: 8px;
   padding: 6px 10px;
   border-radius: 6px;
-  background: rgba(19, 35, 38, 0.65);
+  background: rgba(25, 26, 31, 0.65);
   border: 1px solid var(--border-subtle);
 }
 
 .journey-milestone-item.is-in-progress {
-  border-color: rgba(255, 170, 51, 0.45);
-  box-shadow: inset 0 0 14px rgba(255, 170, 51, 0.06);
+  border-color: rgba(255, 102, 117, 0.45);
+  box-shadow: inset 0 0 14px rgba(255, 102, 117, 0.06);
 }
 
 .journey-stage-unlock {
@@ -783,9 +783,9 @@ body {
 }
 
 @keyframes stageUnlockGlow {
-  0% { box-shadow: 0 0 0 0 rgba(0, 194, 199, 0.55); }
-  50% { box-shadow: 0 0 16px 2px rgba(255, 170, 51, 0.35); }
-  100% { box-shadow: 0 0 0 0 rgba(0, 194, 199, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(255, 51, 71, 0.55); }
+  50% { box-shadow: 0 0 16px 2px rgba(255, 102, 117, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 51, 71, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -796,12 +796,12 @@ body {
 }
 
 .xp-bar-fill.is-surging {
-  box-shadow: 0 0 14px rgba(0, 194, 199, 0.75), 0 0 6px rgba(255, 170, 51, 0.45);
+  box-shadow: 0 0 14px rgba(255, 51, 71, 0.75), 0 0 6px rgba(255, 102, 117, 0.45);
 }
 
 .skill-card.is-level-surge {
   border-color: var(--accent-amber);
-  box-shadow: 0 0 18px -4px rgba(255, 170, 51, 0.35);
+  box-shadow: 0 0 18px -4px rgba(255, 102, 117, 0.35);
 }
 
 .repo-pill {
@@ -810,7 +810,7 @@ body {
 
 .repo-pill.is-active {
   border-color: var(--accent-glow);
-  background: rgba(10, 46, 51, 0.9);
+  background: rgba(43, 11, 17, 0.9);
   color: var(--text-primary);
 }
 
@@ -823,8 +823,8 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 194, 199, 0.22) 65%,
-    rgba(0, 194, 199, 0.55) 95%,
+    rgba(255, 51, 71, 0.22) 65%,
+    rgba(255, 51, 71, 0.55) 95%,
     transparent 100%
   );
   pointer-events: none;
@@ -858,8 +858,8 @@ body {
   background:
     radial-gradient(
       340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      rgba(0, 194, 199, 0.1),
-      rgba(255, 170, 51, 0.035) 42%,
+      rgba(255, 51, 71, 0.1),
+      rgba(255, 102, 117, 0.035) 42%,
       transparent 72%
     ),
     linear-gradient(
@@ -873,8 +873,8 @@ body {
 
 .reveal-card:hover,
 .skill-card:hover {
-  border-color: rgba(0, 194, 199, 0.65);
-  box-shadow: 0 12px 28px -12px rgba(0, 194, 199, 0.2);
+  border-color: rgba(255, 51, 71, 0.65);
+  box-shadow: 0 12px 28px -12px rgba(255, 51, 71, 0.2);
 }
 
 .project-thumb {
@@ -882,16 +882,16 @@ body {
 }
 
 .skill-card:hover .xp-bar-fill {
-  box-shadow: 0 0 12px rgba(0, 194, 199, 0.55);
+  box-shadow: 0 0 12px rgba(255, 51, 71, 0.55);
 }
 
 .achievement-card:hover {
-  border-color: rgba(255, 170, 51, 0.7);
-  box-shadow: 0 12px 28px -12px rgba(255, 170, 51, 0.22);
+  border-color: rgba(255, 102, 117, 0.7);
+  box-shadow: 0 12px 28px -12px rgba(255, 102, 117, 0.22);
 }
 
 .achievement-card:hover .achievement-trophy-glow {
-  filter: drop-shadow(0 0 10px rgba(255, 170, 51, 0.75));
+  filter: drop-shadow(0 0 10px rgba(255, 102, 117, 0.75));
   transform: scale(1.06);
 }
 
@@ -901,8 +901,8 @@ body {
   pointer-events: none;
   padding: 4px 10px;
   border-radius: 6px;
-  background: rgba(9, 15, 16, 0.94);
-  border: 1px solid rgba(0, 194, 199, 0.55);
+  background: rgba(8, 9, 11, 0.94);
+  border: 1px solid rgba(255, 51, 71, 0.55);
   color: var(--text-primary);
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
@@ -910,7 +910,7 @@ body {
   opacity: 0;
   transform: translate(-50%, -100%) translateY(-6px);
   transition: opacity 200ms ease, transform 200ms ease;
-  box-shadow: 0 8px 20px -8px rgba(0, 194, 199, 0.35);
+  box-shadow: 0 8px 20px -8px rgba(255, 51, 71, 0.35);
 }
 
 .gh-heatmap-tooltip.is-visible {
@@ -1030,14 +1030,14 @@ body.has-energy-cursor [role="button"] {
 
 .project-card.is-portal-active {
   border-color: var(--accent-glow) !important;
-  box-shadow: 0 0 0 1px rgba(0, 194, 199, 0.5), 0 0 28px rgba(0, 194, 199, 0.28), 0 0 14px rgba(255, 170, 51, 0.22) !important;
+  box-shadow: 0 0 0 1px rgba(255, 51, 71, 0.5), 0 0 28px rgba(255, 51, 71, 0.28), 0 0 14px rgba(255, 102, 117, 0.22) !important;
 }
 
 .portal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 95;
-  background: radial-gradient(circle at 50% 50%, rgba(0, 139, 149, 0.14), rgba(9, 15, 16, 0.92) 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.14), rgba(8, 9, 11, 0.92) 70%);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   opacity: 0;
@@ -1056,8 +1056,8 @@ body.has-energy-cursor [role="button"] {
   position: fixed;
   overflow: hidden;
   border-radius: 10px;
-  border: 1.5px solid rgba(0, 194, 199, 0.75);
-  box-shadow: 0 20px 55px -12px rgba(0, 194, 199, 0.35), 0 0 18px rgba(255, 170, 51, 0.2);
+  border: 1.5px solid rgba(255, 51, 71, 0.75);
+  box-shadow: 0 20px 55px -12px rgba(255, 51, 71, 0.35), 0 0 18px rgba(255, 102, 117, 0.2);
   transform-style: preserve-3d;
   will-change: transform, opacity, filter;
 }
@@ -1074,7 +1074,7 @@ body.has-energy-cursor [role="button"] {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(125deg, rgba(0, 194, 199, 0.18), transparent 45%, rgba(255, 170, 51, 0.14));
+  background: linear-gradient(125deg, rgba(255, 51, 71, 0.18), transparent 45%, rgba(255, 102, 117, 0.14));
   opacity: 0;
   pointer-events: none;
 }

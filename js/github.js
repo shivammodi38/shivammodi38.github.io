@@ -50,12 +50,12 @@
   let lineDrawProgress = 0;
 
   const LANG_COLORS = [
-    '#00C2C7',
-    '#FFAA33',
-    '#008B95',
-    '#E8A04B',
+    '#FF3347',
+    '#FF6675',
+    '#DC2626',
+    '#990F24',
     '#34D399',
-    '#9CAEB0'
+    '#9CA3AF'
   ];
 
   function pulseSyncIndicator() {
@@ -168,10 +168,10 @@
 
     window.gsap.fromTo(
       chronological,
-      { opacity: 0, boxShadow: '0 0 0 rgba(0, 194, 199, 0)' },
+      { opacity: 0, boxShadow: '0 0 0 rgba(255, 51, 71, 0)' },
       {
         opacity: 1,
-        boxShadow: '0 0 6px rgba(0, 194, 199, 0.14)',
+        boxShadow: '0 0 6px rgba(255, 51, 71, 0.14)',
         duration: 0.38,
         stagger: 0.028,
         ease: 'power2.out',
@@ -241,8 +241,8 @@
             ctx.save();
             const grad = ctx.createRadialGradient(activePt.x, activePt.y, 1, activePt.x, activePt.y, 14);
             grad.addColorStop(0, 'rgba(245, 247, 247, 0.95)');
-            grad.addColorStop(0.35, 'rgba(0, 194, 199, 0.6)');
-            grad.addColorStop(1, 'rgba(0, 194, 199, 0)');
+            grad.addColorStop(0.35, 'rgba(255, 51, 71, 0.6)');
+            grad.addColorStop(1, 'rgba(255, 51, 71, 0)');
             ctx.fillStyle = grad;
             ctx.beginPath();
             ctx.arc(activePt.x, activePt.y, 14, 0, Math.PI * 2);
@@ -258,7 +258,7 @@
         ctx.beginPath();
         ctx.setLineDash([3, 3]);
         ctx.lineWidth = 1;
-        ctx.strokeStyle = 'rgba(0, 194, 199, 0.45)';
+        ctx.strokeStyle = 'rgba(255, 51, 71, 0.45)';
         ctx.moveTo(activePoint.x, area.top);
         ctx.lineTo(activePoint.x, area.bottom);
         ctx.stroke();
@@ -266,7 +266,7 @@
         ctx.beginPath();
         ctx.setLineDash([]);
         ctx.arc(activePoint.x, activePoint.y, 6, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 170, 51, 0.85)';
+        ctx.strokeStyle = 'rgba(255, 102, 117, 0.85)';
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.restore();
@@ -354,7 +354,7 @@
               datasets: [{
                 data: values,
                 backgroundColor: palette,
-                borderColor: '#0D191B',
+                borderColor: '#121316',
                 borderWidth: 2
               }]
             },
@@ -369,11 +369,11 @@
               plugins: {
                 legend: { display: false },
                 tooltip: {
-                  backgroundColor: '#090F10',
-                  borderColor: '#164447',
+                  backgroundColor: '#08090B',
+                  borderColor: '#392027',
                   borderWidth: 1,
                   titleColor: '#F5F7F7',
-                  bodyColor: '#9CAEB0'
+                  bodyColor: '#9CA3AF'
                 }
               }
             }
@@ -413,10 +413,10 @@
             datasets: [{
               label: 'Public Events',
               data: weekBuckets,
-              borderColor: '#00C2C7',
-              backgroundColor: 'rgba(0, 194, 199, 0.14)',
-              pointBackgroundColor: '#FFAA33',
-              pointBorderColor: '#090F10',
+              borderColor: '#FF3347',
+              backgroundColor: 'rgba(255, 51, 71, 0.14)',
+              pointBackgroundColor: '#FF6675',
+              pointBorderColor: '#08090B',
               pointRadius: 3.5,
               pointHoverRadius: 5.5,
               borderWidth: 2,
@@ -437,16 +437,16 @@
             },
             scales: {
               x: {
-                grid: { color: 'rgba(22, 68, 71, 0.35)' },
-                ticks: { color: '#9CAEB0', font: { family: 'JetBrains Mono', size: 10 } }
+                grid: { color: 'rgba(57, 32, 39, 0.35)' },
+                ticks: { color: '#9CA3AF', font: { family: 'JetBrains Mono', size: 10 } }
               },
               y: {
                 beginAtZero: true,
                 suggestedMax: 5,
-                grid: { color: 'rgba(22, 68, 71, 0.35)' },
+                grid: { color: 'rgba(57, 32, 39, 0.35)' },
                 ticks: {
                   precision: 0,
-                  color: '#9CAEB0',
+                  color: '#9CA3AF',
                   font: { family: 'JetBrains Mono', size: 10 }
                 }
               }
@@ -454,11 +454,11 @@
             plugins: {
               legend: { display: false },
               tooltip: {
-                backgroundColor: '#090F10',
-                borderColor: '#00C2C7',
+                backgroundColor: '#08090B',
+                borderColor: '#FF3347',
                 borderWidth: 1,
                 titleColor: '#F5F7F7',
-                bodyColor: '#9CAEB0',
+                bodyColor: '#9CA3AF',
                 padding: 8
               }
             }

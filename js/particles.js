@@ -13,9 +13,9 @@
   const isMobile = window.matchMedia('(max-width: 767px)').matches;
   const particleCount = isMobile ? 14 : 34;
   const colors = [
-    'rgba(0, 194, 199, 0.45)',
-    'rgba(0, 139, 149, 0.35)',
-    'rgba(255, 170, 51, 0.30)'
+    'rgba(255, 51, 71, 0.45)',
+    'rgba(220, 38, 38, 0.35)',
+    'rgba(255, 102, 117, 0.30)'
   ];
 
   let width = 0;

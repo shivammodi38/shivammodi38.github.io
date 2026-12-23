@@ -189,15 +189,15 @@
 
         ctx.clearRect(0, 0, size, size);
 
-        ctx.fillStyle = '#090F10';
+        ctx.fillStyle = '#08090B';
         ctx.fillRect(0, 0, size, size);
 
         const ambientTeal = ctx.createRadialGradient(
           size * 0.5, size * 0.45, size * 0.05,
           size * 0.5, size * 0.5, size * 0.55
         );
-        ambientTeal.addColorStop(0, `rgba(0, 139, 149, ${0.09 * (1 - progress * 0.8)})`);
-        ambientTeal.addColorStop(1, 'rgba(9, 15, 16, 0)');
+        ambientTeal.addColorStop(0, `rgba(220, 38, 38, ${0.09 * (1 - progress * 0.8)})`);
+        ambientTeal.addColorStop(1, 'rgba(8, 9, 11, 0)');
         ctx.fillStyle = ambientTeal;
         ctx.fillRect(0, 0, size, size);
 
@@ -229,8 +229,8 @@
               const tailFade = 1 - k / st.len;
               const a = st.alpha * tailFade * binaryGlobalAlpha;
               ctx.fillStyle = k === 0
-                ? `rgba(0, 194, 199, ${a * 1.35})`
-                : `rgba(156, 174, 176, ${a * 0.75})`;
+                ? `rgba(255, 51, 71, ${a * 1.35})`
+                : `rgba(156, 163, 175, ${a * 0.75})`;
               ctx.fillText(st.bits[k % st.bits.length], st.x, cy);
             }
           }
@@ -281,13 +281,13 @@
           const scanY = scanNorm * size;
           const scanEnv = Math.sin(scanNorm * Math.PI);
           const grad = ctx.createLinearGradient(0, scanY - 8, 0, scanY + 8);
-          grad.addColorStop(0, 'rgba(0, 194, 199, 0)');
-          grad.addColorStop(0.5, `rgba(0, 194, 199, ${0.18 * scanEnv})`);
-          grad.addColorStop(1, 'rgba(0, 194, 199, 0)');
+          grad.addColorStop(0, 'rgba(255, 51, 71, 0)');
+          grad.addColorStop(0.5, `rgba(255, 51, 71, ${0.18 * scanEnv})`);
+          grad.addColorStop(1, 'rgba(255, 51, 71, 0)');
           ctx.fillStyle = grad;
           ctx.fillRect(0, scanY - 8, size, 16);
 
-          ctx.fillStyle = `rgba(0, 194, 199, ${0.38 * scanEnv})`;
+          ctx.fillStyle = `rgba(255, 51, 71, ${0.38 * scanEnv})`;
           ctx.fillRect(0, scanY, size, 1);
         }
 

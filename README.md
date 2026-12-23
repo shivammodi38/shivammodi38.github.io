@@ -5,16 +5,16 @@
 <br/>
 
 <a href="https://shivammodi38.github.io/">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=3200&pause=900&color=00C2C7&center=true&vCenter=true&width=640&lines=First-Year+B.Tech+CSE+(AI+%26+ML)+Builder;Mission%3A+GSoC+Preparation+%26+Open+Source;C%2B%2B+%7C+Python+%7C+JavaScript+%7C+Git+%26+GitHub" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=3200&pause=900&color=FF3347&center=true&vCenter=true&width=640&lines=First-Year+B.Tech+CSE+(AI+%26+ML)+Builder;Mission%3A+GSoC+Preparation+%26+Open+Source;C%2B%2B+%7C+Python+%7C+JavaScript+%7C+Git+%26+GitHub" alt="Typing SVG" />
 </a>
 
 <br/>
 
-[![Live Portfolio](https://img.shields.io/badge/LIVE_PORTFOLIO-DEV_ASCENSION-00C2C7?style=for-the-badge&logo=googlechrome&logoColor=090F10)](https://shivammodi38.github.io/)
-[![GitHub](https://img.shields.io/badge/GitHub-shivammodi38-008B95?style=for-the-badge&logo=github&logoColor=F5F7F7)](https://github.com/shivammodi38)
+[![Live Portfolio](https://img.shields.io/badge/LIVE_PORTFOLIO-DEV_ASCENSION-FF3347?style=for-the-badge&logo=googlechrome&logoColor=08090B)](https://shivammodi38.github.io/)
+[![GitHub](https://img.shields.io/badge/GitHub-shivammodi38-DC2626?style=for-the-badge&logo=github&logoColor=F5F7F7)](https://github.com/shivammodi38)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Shivam_Modi-0A66C2?style=for-the-badge&logo=linkedin&logoColor=F5F7F7)](https://www.linkedin.com/in/shivam-modi-ab1b07423)
-[![Repositories](https://img.shields.io/badge/Repositories-10_Public-0D191B?style=for-the-badge&logo=github&logoColor=00C2C7)](https://github.com/shivammodi38?tab=repositories)
-![Profile Views](https://komarev.com/ghpvc/?username=shivammodi38&color=FFAA33&style=for-the-badge&label=VIEWS)
+[![Repositories](https://img.shields.io/badge/Repositories-10_Public-121316?style=for-the-badge&logo=github&logoColor=FF3347)](https://github.com/shivammodi38?tab=repositories)
+![Profile Views](https://komarev.com/ghpvc/?username=shivammodi38&color=FF6675&style=for-the-badge&label=VIEWS)
 
 </div>
 
@@ -102,12 +102,12 @@
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=shivammodi38&show_icons=true&bg_color=0D191B&title_color=00C2C7&text_color=F5F7F7&icon_color=FFAA33&border_color=164447&hide_border=false" alt="GitHub Stats" height="165" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=shivammodi38&layout=compact&bg_color=0D191B&title_color=00C2C7&text_color=F5F7F7&border_color=164447&hide_border=false" alt="Top Languages" height="165" />
+<img src="https://github-readme-stats.vercel.app/api?username=shivammodi38&show_icons=true&bg_color=121316&title_color=FF3347&text_color=F5F7F7&icon_color=FF6675&border_color=392027&hide_border=false" alt="GitHub Stats" height="165" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=shivammodi38&layout=compact&bg_color=121316&title_color=FF3347&text_color=F5F7F7&border_color=392027&hide_border=false" alt="Top Languages" height="165" />
 
 <br/><br/>
 
-<img src="https://streak-stats.demolab.com/?user=shivammodi38&theme=dark&background=0D191B&border=164447&ring=00C2C7&fire=FFAA33&currStreakLabel=00C2C7&sideLabels=F5F7F7&dates=9CAEB0" alt="GitHub Streak" />
+<img src="https://streak-stats.demolab.com/?user=shivammodi38&theme=dark&background=121316&border=392027&ring=FF3347&fire=FF6675&currStreakLabel=FF3347&sideLabels=F5F7F7&dates=9CA3AF" alt="GitHub Streak" />
 
 <br/><br/>
 

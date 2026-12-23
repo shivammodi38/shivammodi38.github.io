@@ -1,106 +1,106 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-label="DEV ASCENSION — Connected Skill Tree and Capability Matrix">
-  <rect x="4" y="4" width="952" height="302" rx="14" fill="#0D191B" stroke="#164447" stroke-width="1.5"/>
+  <rect x="4" y="4" width="952" height="302" rx="14" fill="#121316" stroke="#392027" stroke-width="1.5"/>
 
   <g transform="translate(24, 20)">
     <text x="0" y="16" fill="#F5F7F7" font-family="sans-serif" font-size="15" font-weight="700">Connected Skill Tree</text>
-    <text x="345" y="16" text-anchor="end" fill="#FFAA33" font-family="monospace" font-size="11">3 TIERS</text>
+    <text x="345" y="16" text-anchor="end" fill="#FF6675" font-family="monospace" font-size="11">3 TIERS</text>
 
-    <rect x="0" y="30" width="350" height="244" rx="10" fill="#132326" stroke="#164447" stroke-width="1"/>
+    <rect x="0" y="30" width="350" height="244" rx="10" fill="#191A1F" stroke="#392027" stroke-width="1"/>
 
-    <path d="M 175 68 L 90 132" stroke="#008B95" stroke-width="2" fill="none"/>
-    <path d="M 175 68 L 260 132" stroke="#008B95" stroke-width="2" fill="none"/>
-    <path d="M 90 166 L 62 222" stroke="#008B95" stroke-width="2" fill="none"/>
-    <path d="M 90 166 L 175 222" stroke="#008B95" stroke-width="2" fill="none"/>
-    <path d="M 260 166 L 285 222" stroke="#008B95" stroke-width="2" fill="none"/>
+    <path d="M 175 68 L 90 132" stroke="#DC2626" stroke-width="2" fill="none"/>
+    <path d="M 175 68 L 260 132" stroke="#DC2626" stroke-width="2" fill="none"/>
+    <path d="M 90 166 L 62 222" stroke="#DC2626" stroke-width="2" fill="none"/>
+    <path d="M 90 166 L 175 222" stroke="#DC2626" stroke-width="2" fill="none"/>
+    <path d="M 260 166 L 285 222" stroke="#DC2626" stroke-width="2" fill="none"/>
 
-    <circle r="3" fill="#00C2C7">
+    <circle r="3" fill="#FF3347">
       <animateMotion dur="3.2s" repeatCount="indefinite" path="M 175 68 L 90 132"/>
     </circle>
-    <circle r="3" fill="#FFAA33">
+    <circle r="3" fill="#FF6675">
       <animateMotion dur="3.6s" begin="0.7s" repeatCount="indefinite" path="M 175 68 L 260 132"/>
     </circle>
-    <circle r="2.5" fill="#FFAA33">
+    <circle r="2.5" fill="#FF6675">
       <animateMotion dur="2.9s" begin="1.2s" repeatCount="indefinite" path="M 90 166 L 62 222"/>
     </circle>
-    <circle r="2.5" fill="#00C2C7">
+    <circle r="2.5" fill="#FF3347">
       <animateMotion dur="3.4s" begin="1.6s" repeatCount="indefinite" path="M 260 166 L 285 222"/>
     </circle>
 
-    <rect x="112" y="42" width="126" height="32" rx="7" fill="#0A2E33" stroke="#00C2C7" stroke-width="1.5"/>
+    <rect x="112" y="42" width="126" height="32" rx="7" fill="#2B0B11" stroke="#FF3347" stroke-width="1.5"/>
     <text x="175" y="62" text-anchor="middle" fill="#F5F7F7" font-family="monospace" font-size="11" font-weight="700">CSE CORE</text>
 
-    <rect x="25" y="132" width="130" height="34" rx="7" fill="#0D191B" stroke="#164447" stroke-width="1.5"/>
+    <rect x="25" y="132" width="130" height="34" rx="7" fill="#121316" stroke="#392027" stroke-width="1.5"/>
     <text x="90" y="153" text-anchor="middle" fill="#F5F7F7" font-family="sans-serif" font-size="11" font-weight="600">HTML / CSS / JS</text>
 
-    <rect x="195" y="132" width="130" height="34" rx="7" fill="#0D191B" stroke="#164447" stroke-width="1.5"/>
+    <rect x="195" y="132" width="130" height="34" rx="7" fill="#121316" stroke="#392027" stroke-width="1.5"/>
     <text x="260" y="153" text-anchor="middle" fill="#F5F7F7" font-family="sans-serif" font-size="11" font-weight="600">Python &amp; C++</text>
 
-    <rect x="14" y="222" width="96" height="30" rx="7" fill="#0D191B" stroke="#FFAA33" stroke-width="1"/>
-    <text x="62" y="241" text-anchor="middle" fill="#FFAA33" font-family="monospace" font-size="10">UI Systems</text>
+    <rect x="14" y="222" width="96" height="30" rx="7" fill="#121316" stroke="#FF6675" stroke-width="1"/>
+    <text x="62" y="241" text-anchor="middle" fill="#FF6675" font-family="monospace" font-size="10">UI Systems</text>
 
-    <rect x="126" y="222" width="98" height="30" rx="7" fill="#0D191B" stroke="#164447" stroke-width="1"/>
-    <text x="175" y="241" text-anchor="middle" fill="#9CAEB0" font-family="monospace" font-size="10">Git / GitHub</text>
+    <rect x="126" y="222" width="98" height="30" rx="7" fill="#121316" stroke="#392027" stroke-width="1"/>
+    <text x="175" y="241" text-anchor="middle" fill="#9CA3AF" font-family="monospace" font-size="10">Git / GitHub</text>
 
-    <rect x="236" y="222" width="102" height="30" rx="7" fill="#0D191B" stroke="#00C2C7" stroke-width="1"/>
-    <text x="287" y="241" text-anchor="middle" fill="#00C2C7" font-family="monospace" font-size="10">AI &amp; ML Path</text>
+    <rect x="236" y="222" width="102" height="30" rx="7" fill="#121316" stroke="#FF3347" stroke-width="1"/>
+    <text x="287" y="241" text-anchor="middle" fill="#FF3347" font-family="monospace" font-size="10">AI &amp; ML Path</text>
   </g>
 
   <g transform="translate(400, 20)">
     <text x="0" y="16" fill="#F5F7F7" font-family="sans-serif" font-size="15" font-weight="700">Skill Levels</text>
-    <text x="536" y="16" text-anchor="end" fill="#9CAEB0" font-family="monospace" font-size="11">QUALITATIVE PROGRESSION</text>
+    <text x="536" y="16" text-anchor="end" fill="#9CA3AF" font-family="monospace" font-size="11">QUALITATIVE PROGRESSION</text>
 
     <g transform="translate(0, 30)">
-      <rect x="0" y="0" width="260" height="72" rx="10" fill="#132326" stroke="#164447" stroke-width="1"/>
+      <rect x="0" y="0" width="260" height="72" rx="10" fill="#191A1F" stroke="#392027" stroke-width="1"/>
       <text x="14" y="24" fill="#F5F7F7" font-family="sans-serif" font-size="13" font-weight="600">Python</text>
-      <text x="246" y="24" text-anchor="end" fill="#FFAA33" font-family="monospace" font-size="11">Building</text>
-      <text x="14" y="42" fill="#9CAEB0" font-family="sans-serif" font-size="10">Scripting &amp; AI/ML exploration</text>
-      <rect x="14" y="52" width="232" height="6" rx="3" fill="#090F10"/>
-      <rect x="14" y="52" width="140" height="6" rx="3" fill="#008B95"/>
+      <text x="246" y="24" text-anchor="end" fill="#FF6675" font-family="monospace" font-size="11">Building</text>
+      <text x="14" y="42" fill="#9CA3AF" font-family="sans-serif" font-size="10">Scripting &amp; AI/ML exploration</text>
+      <rect x="14" y="52" width="232" height="6" rx="3" fill="#08090B"/>
+      <rect x="14" y="52" width="140" height="6" rx="3" fill="#DC2626"/>
     </g>
 
     <g transform="translate(276, 30)">
-      <rect x="0" y="0" width="260" height="72" rx="10" fill="#132326" stroke="#164447" stroke-width="1"/>
+      <rect x="0" y="0" width="260" height="72" rx="10" fill="#191A1F" stroke="#392027" stroke-width="1"/>
       <text x="14" y="24" fill="#F5F7F7" font-family="sans-serif" font-size="13" font-weight="600">JavaScript</text>
-      <text x="246" y="24" text-anchor="end" fill="#FFAA33" font-family="monospace" font-size="11">Building</text>
-      <text x="14" y="42" fill="#9CAEB0" font-family="sans-serif" font-size="10">DOM, async fetch &amp; UI logic</text>
-      <rect x="14" y="52" width="232" height="6" rx="3" fill="#090F10"/>
-      <rect x="14" y="52" width="128" height="6" rx="3" fill="#008B95"/>
+      <text x="246" y="24" text-anchor="end" fill="#FF6675" font-family="monospace" font-size="11">Building</text>
+      <text x="14" y="42" fill="#9CA3AF" font-family="sans-serif" font-size="10">DOM, async fetch &amp; UI logic</text>
+      <rect x="14" y="52" width="232" height="6" rx="3" fill="#08090B"/>
+      <rect x="14" y="52" width="128" height="6" rx="3" fill="#DC2626"/>
     </g>
 
     <g transform="translate(0, 116)">
-      <rect x="0" y="0" width="260" height="72" rx="10" fill="#132326" stroke="#164447" stroke-width="1"/>
+      <rect x="0" y="0" width="260" height="72" rx="10" fill="#191A1F" stroke="#392027" stroke-width="1"/>
       <text x="14" y="24" fill="#F5F7F7" font-family="sans-serif" font-size="13" font-weight="600">HTML</text>
-      <text x="246" y="24" text-anchor="end" fill="#00C2C7" font-family="monospace" font-size="11">Practical</text>
-      <text x="14" y="42" fill="#9CAEB0" font-family="sans-serif" font-size="10">Semantic structure &amp; landmarks</text>
-      <rect x="14" y="52" width="232" height="6" rx="3" fill="#090F10"/>
-      <rect x="14" y="52" width="162" height="6" rx="3" fill="#00C2C7"/>
+      <text x="246" y="24" text-anchor="end" fill="#FF3347" font-family="monospace" font-size="11">Practical</text>
+      <text x="14" y="42" fill="#9CA3AF" font-family="sans-serif" font-size="10">Semantic structure &amp; landmarks</text>
+      <rect x="14" y="52" width="232" height="6" rx="3" fill="#08090B"/>
+      <rect x="14" y="52" width="162" height="6" rx="3" fill="#FF3347"/>
     </g>
 
     <g transform="translate(276, 116)">
-      <rect x="0" y="0" width="260" height="72" rx="10" fill="#132326" stroke="#164447" stroke-width="1"/>
+      <rect x="0" y="0" width="260" height="72" rx="10" fill="#191A1F" stroke="#392027" stroke-width="1"/>
       <text x="14" y="24" fill="#F5F7F7" font-family="sans-serif" font-size="13" font-weight="600">CSS</text>
-      <text x="246" y="24" text-anchor="end" fill="#00C2C7" font-family="monospace" font-size="11">Practical</text>
-      <text x="14" y="42" fill="#9CAEB0" font-family="sans-serif" font-size="10">Grid, Flexbox &amp; design tokens</text>
-      <rect x="14" y="52" width="232" height="6" rx="3" fill="#090F10"/>
-      <rect x="14" y="52" width="150" height="6" rx="3" fill="#00C2C7"/>
+      <text x="246" y="24" text-anchor="end" fill="#FF3347" font-family="monospace" font-size="11">Practical</text>
+      <text x="14" y="42" fill="#9CA3AF" font-family="sans-serif" font-size="10">Grid, Flexbox &amp; design tokens</text>
+      <rect x="14" y="52" width="232" height="6" rx="3" fill="#08090B"/>
+      <rect x="14" y="52" width="150" height="6" rx="3" fill="#FF3347"/>
     </g>
 
     <g transform="translate(0, 202)">
-      <rect x="0" y="0" width="260" height="72" rx="10" fill="#132326" stroke="#164447" stroke-width="1"/>
+      <rect x="0" y="0" width="260" height="72" rx="10" fill="#191A1F" stroke="#392027" stroke-width="1"/>
       <text x="14" y="24" fill="#F5F7F7" font-family="sans-serif" font-size="13" font-weight="600">Git / GitHub</text>
-      <text x="246" y="24" text-anchor="end" fill="#FFAA33" font-family="monospace" font-size="11">Building</text>
-      <text x="14" y="42" fill="#9CAEB0" font-family="sans-serif" font-size="10">Branching, PRs &amp; GitHub Pages</text>
-      <rect x="14" y="52" width="232" height="6" rx="3" fill="#090F10"/>
-      <rect x="14" y="52" width="140" height="6" rx="3" fill="#008B95"/>
+      <text x="246" y="24" text-anchor="end" fill="#FF6675" font-family="monospace" font-size="11">Building</text>
+      <text x="14" y="42" fill="#9CA3AF" font-family="sans-serif" font-size="10">Branching, PRs &amp; GitHub Pages</text>
+      <rect x="14" y="52" width="232" height="6" rx="3" fill="#08090B"/>
+      <rect x="14" y="52" width="140" height="6" rx="3" fill="#DC2626"/>
     </g>
 
     <g transform="translate(276, 202)">
-      <rect x="0" y="0" width="260" height="72" rx="10" fill="#132326" stroke="#164447" stroke-width="1"/>
+      <rect x="0" y="0" width="260" height="72" rx="10" fill="#191A1F" stroke="#392027" stroke-width="1"/>
       <text x="14" y="24" fill="#F5F7F7" font-family="sans-serif" font-size="13" font-weight="600">C++</text>
-      <text x="246" y="24" text-anchor="end" fill="#9CAEB0" font-family="monospace" font-size="11">Foundational</text>
-      <text x="14" y="42" fill="#9CAEB0" font-family="sans-serif" font-size="10">Structured programming &amp; DSA</text>
-      <rect x="14" y="52" width="232" height="6" rx="3" fill="#090F10"/>
-      <rect x="14" y="52" width="82" height="6" rx="3" fill="#008B95"/>
+      <text x="246" y="24" text-anchor="end" fill="#9CA3AF" font-family="monospace" font-size="11">Foundational</text>
+      <text x="14" y="42" fill="#9CA3AF" font-family="sans-serif" font-size="10">Structured programming &amp; DSA</text>
+      <rect x="14" y="52" width="232" height="6" rx="3" fill="#08090B"/>
+      <rect x="14" y="52" width="82" height="6" rx="3" fill="#DC2626"/>
     </g>
   </g>
 </svg>
