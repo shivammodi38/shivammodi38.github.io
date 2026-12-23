@@ -1281,6 +1281,14 @@
     initProjectCards();
     initAchievements();
 
+    const heroCopyArea = document.getElementById('hero-copy-area');
+    if (heroCopyArea && isTouchDevice) {
+      heroCopyArea.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('a, button')) return;
+        heroCopyArea.classList.toggle('is-desc-revealed');
+      });
+    }
+
     initBootSequence(() => {
       initHeroAnimations();
       if (typeof window.startAvatarReconstruction === 'function') {
