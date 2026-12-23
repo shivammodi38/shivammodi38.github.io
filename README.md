@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero-reconstruct.gif" width="100%" alt="DEV ASCENSION — Shivam Modi Biometric Reconstruction &amp; Developer Journey HUD" />
+<img src="./assets/hero-hud.svg" width="100%" alt="DEV ASCENSION — Shivam Modi Holographic HUD" />
 
 <br/>
 
@@ -47,7 +47,7 @@
 
 <div align="center">
 
-<img src="./assets/skill-tree.gif" width="100%" alt="Connected Skill Tree and Skill Levels" />
+<img src="./assets/skill-tree.svg" width="100%" alt="Connected Skill Tree and Skill Levels" />
 
 </div>
 
@@ -57,7 +57,7 @@
 
 <div align="center">
 
-<img src="./assets/projects-showcase.gif" width="100%" alt="4 Featured Project Quests" />
+<img src="./assets/projects-showcase.svg" width="100%" alt="4 Featured Project Quests" />
 
 </div>
 
@@ -111,7 +111,7 @@
 
 <br/><br/>
 
-<img src="./assets/telemetry-hud.gif" width="100%" alt="Contribution Telemetry and Activity Matrix" />
+<img src="./assets/telemetry-hud.svg" width="100%" alt="Contribution Telemetry and Activity Matrix" />
 
 </div>
 
