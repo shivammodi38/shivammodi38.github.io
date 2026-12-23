@@ -887,7 +887,10 @@
                 <h3 id="gh-heatmap-title" class="font-title text-title-md text-on-surface">Recent Public Activity Matrix</h3>
                 <span id="gh-heatmap-subtitle" class="font-mono text-mono-sm text-on-surface-variant">12-WEEK PUBLIC EVENTS</span>
               </div>
-              <div id="gh-heatmap-grid" class="grid grid-cols-12 gap-gutter-xs" aria-label="GitHub recent public activity matrix"></div>
+              <div class="relative overflow-hidden rounded-sm">
+                <div id="gh-heatmap-grid" class="grid grid-cols-12 gap-gutter-xs" aria-label="GitHub recent public activity matrix"></div>
+                <div id="gh-heatmap-scan" class="gh-heatmap-scan" aria-hidden="true"></div>
+              </div>
               <p id="gh-error-note" hidden class="font-mono text-mono-sm text-warning"></p>
             </article>
 
@@ -897,9 +900,10 @@
                   <h3 class="font-title text-title-sm text-on-surface">Language Distribution</h3>
                   <span id="gh-lang-status" class="font-mono text-mono-sm text-on-surface-variant">LIVE REPOS</span>
                 </div>
-                <div class="relative h-32 w-full">
+                <div class="relative h-28 w-full">
                   <canvas id="gh-lang-chart" aria-label="GitHub repository language distribution chart"></canvas>
                 </div>
+                <div id="gh-lang-bars" class="w-full h-2 rounded-full overflow-hidden flex bg-surface-container-high border border-outline" aria-label="Language distribution progress bar"></div>
                 <div id="gh-lang-legend" class="flex flex-wrap gap-gutter-sm font-mono text-mono-sm text-on-surface-variant"></div>
               </article>
 

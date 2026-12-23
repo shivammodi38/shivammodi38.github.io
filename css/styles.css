@@ -813,3 +813,27 @@ body {
   background: rgba(10, 46, 51, 0.9);
   color: var(--text-primary);
 }
+
+.gh-heatmap-scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -18%;
+  width: 18%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 194, 199, 0.22) 65%,
+    rgba(0, 194, 199, 0.55) 95%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-heatmap-scan {
+    display: none !important;
+  }
+}

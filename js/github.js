@@ -12,8 +12,10 @@
   const followersEl = document.getElementById('gh-followers-count');
   const starsEl = document.getElementById('gh-stars-count');
   const heatmapGrid = document.getElementById('gh-heatmap-grid');
+  const heatmapScan = document.getElementById('gh-heatmap-scan');
   const heatmapSubtitle = document.getElementById('gh-heatmap-subtitle');
   const errorNote = document.getElementById('gh-error-note');
+  const langBars = document.getElementById('gh-lang-bars');
   const langLegend = document.getElementById('gh-lang-legend');
   const langStatus = document.getElementById('gh-lang-status');
   const trendStatus = document.getElementById('gh-trend-status');
@@ -147,18 +149,39 @@
       { opacity: 0, boxShadow: '0 0 0 rgba(0, 194, 199, 0)' },
       {
         opacity: 1,
-        boxShadow: '0 0 6px rgba(0, 194, 199, 0.12)',
+        boxShadow: '0 0 6px rgba(0, 194, 199, 0.14)',
         duration: 0.38,
         stagger: 0.028,
         ease: 'power2.out',
         clearProps: 'boxShadow',
         scrollTrigger: {
           trigger: heatmapGrid,
-          start: 'top 88%',
+          start: 'top 86%',
           once: true
         }
       }
     );
+
+    if (heatmapScan) {
+      window.gsap.fromTo(
+        heatmapScan,
+        { left: '-18%', opacity: 0 },
+        {
+          left: '105%',
+          opacity: 0.9,
+          duration: 1.05,
+          ease: 'power1.inOut',
+          scrollTrigger: {
+            trigger: heatmapGrid,
+            start: 'top 86%',
+            once: true
+          },
+          onComplete: () => {
+            heatmapScan.style.opacity = '0';
+          }
+        }
+      );
+    }
   }
 
   const leadingLightCrosshairPlugin = {
@@ -249,14 +272,51 @@
       if (sortedLangs.length === 0) {
         if (langStatus) langStatus.textContent = 'NO LANGUAGE DATA';
       } else {
+        const totalLangRepos = sortedLangs.reduce((sum, [, c]) => sum + c, 0) || 1;
         const labels = sortedLangs.map(([l]) => l);
         const values = sortedLangs.map(([, c]) => c);
+        const pcts = values.map((v) => Math.round((v / totalLangRepos) * 100));
         const palette = labels.map((_, i) => LANG_COLORS[i % LANG_COLORS.length]);
+
+        if (langBars) {
+          langBars.innerHTML = '';
+          pcts.forEach((pct, i) => {
+            const seg = document.createElement('div');
+            seg.className = 'h-full';
+            seg.style.background = palette[i];
+            seg.style.width = prefersReducedMotion || typeof window.gsap === 'undefined' ? `${pct}%` : '0%';
+            langBars.appendChild(seg);
+            if (!prefersReducedMotion && typeof window.gsap !== 'undefined') {
+              window.gsap.to(seg, {
+                width: `${pct}%`,
+                duration: 0.85,
+                delay: i * 0.08,
+                ease: 'power3.out'
+              });
+            }
+          });
+        }
 
         if (langLegend) {
           langLegend.innerHTML = labels
-            .map((label, i) => `<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:${palette[i]}"></span>${label} (${values[i]})</span>`)
+            .map((label, i) => `<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:${palette[i]}"></span><span>${label}</span> <span class="gh-lang-pct text-glow tabular-nums" data-target="${pcts[i]}">${prefersReducedMotion || typeof window.gsap === 'undefined' ? pcts[i] : 0}%</span></span>`)
             .join('');
+
+          if (!prefersReducedMotion && typeof window.gsap !== 'undefined') {
+            langLegend.querySelectorAll('.gh-lang-pct').forEach((el, i) => {
+              const target = parseInt(el.getAttribute('data-target') || '0', 10);
+              const obj = { val: 0 };
+              window.gsap.to(obj, {
+                val: target,
+                duration: 0.85,
+                delay: i * 0.08,
+                ease: 'power3.out',
+                onUpdate: () => {
+                  el.textContent = `${Math.round(obj.val)}%`;
+                }
+              });
+            });
+          }
         }
 
         if (langChartInstance) {
@@ -556,7 +616,14 @@
         renderOrUpdateCharts(githubDataCache.repos, githubDataCache.events);
       };
 
-      if ('IntersectionObserver' in window && githubSection) {
+      if (typeof window.ScrollTrigger !== 'undefined' && typeof window.gsap !== 'undefined' && githubSection) {
+        window.ScrollTrigger.create({
+          trigger: githubSection,
+          start: 'top 84%',
+          once: true,
+          onEnter: triggerTelemetry
+        });
+      } else if ('IntersectionObserver' in window && githubSection) {
         const obs = new IntersectionObserver(
           (entries) => {
             if (entries[0]?.isIntersecting) {
